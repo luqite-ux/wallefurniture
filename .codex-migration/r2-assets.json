@@ -1,0 +1,302 @@
+{
+  "logo": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/logo.webp",
+    "size": 5308,
+    "w": 196,
+    "h": 195
+  },
+  "factory-cnc": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/factory-cnc.webp",
+    "size": 191644,
+    "w": 1400,
+    "h": 1866
+  },
+  "factory-parts-warehouse": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/factory-parts-warehouse.webp",
+    "size": 197870,
+    "w": 1400,
+    "h": 1050
+  },
+  "factory-exterior": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/factory-exterior.webp",
+    "size": 169530,
+    "w": 1600,
+    "h": 900
+  },
+  "factory-showroom": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/factory-showroom.webp",
+    "size": 79354,
+    "w": 1600,
+    "h": 900
+  },
+  "factory-packing-1": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/factory-packing-1.webp",
+    "size": 98034,
+    "w": 1400,
+    "h": 1050
+  },
+  "factory-packing-2": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/factory-packing-2.webp",
+    "size": 114648,
+    "w": 1400,
+    "h": 1050
+  },
+  "factory-packing-3": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/factory-packing-3.webp",
+    "size": 101360,
+    "w": 1400,
+    "h": 1050
+  },
+  "factory-edgebanding": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/factory-edgebanding.webp",
+    "size": 287294,
+    "w": 1400,
+    "h": 1866
+  },
+  "prod-wl-ct-001": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/prod-wl-ct-001.webp",
+    "size": 180710,
+    "w": 1200,
+    "h": 1600
+  },
+  "prod-wl-cd-001": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/prod-wl-cd-001.webp",
+    "size": 260634,
+    "w": 1125,
+    "h": 1484
+  },
+  "prod-wl-ht-001": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/prod-wl-ht-001.webp",
+    "size": 121178,
+    "w": 1200,
+    "h": 1488
+  },
+  "prod-wl-kd-001": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/prod-wl-kd-001.webp",
+    "size": 71246,
+    "w": 1125,
+    "h": 1168
+  },
+  "prod-wl-ec-001": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/prod-wl-ec-001.webp",
+    "size": 154790,
+    "w": 1200,
+    "h": 1200
+  },
+  "sku-200021": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200021.webp",
+    "size": 18846,
+    "w": 434,
+    "h": 405
+  },
+  "sku-200026": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200026.webp",
+    "size": 10306,
+    "w": 437,
+    "h": 358
+  },
+  "sku-200027": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200027.webp",
+    "size": 10502,
+    "w": 424,
+    "h": 313
+  },
+  "sku-200049": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200049.webp",
+    "size": 12056,
+    "w": 404,
+    "h": 379
+  },
+  "sku-200075": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200075.webp",
+    "size": 8748,
+    "w": 377,
+    "h": 401
+  },
+  "sku-200076": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200076.webp",
+    "size": 13678,
+    "w": 422,
+    "h": 412
+  },
+  "sku-200001": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200001.webp",
+    "size": 1382,
+    "w": 241,
+    "h": 432
+  },
+  "sku-200002": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200002.webp",
+    "size": 4780,
+    "w": 256,
+    "h": 425
+  },
+  "sku-200004": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200004.webp",
+    "size": 5558,
+    "w": 166,
+    "h": 417
+  },
+  "sku-200006": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200006.webp",
+    "size": 5920,
+    "w": 268,
+    "h": 426
+  },
+  "sku-200007": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200007.webp",
+    "size": 3168,
+    "w": 222,
+    "h": 433
+  },
+  "sku-200055": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200055.webp",
+    "size": 8326,
+    "w": 401,
+    "h": 434
+  },
+  "sku-200008": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200008.webp",
+    "size": 13018,
+    "w": 286,
+    "h": 426
+  },
+  "sku-200016": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200016.webp",
+    "size": 5786,
+    "w": 221,
+    "h": 425
+  },
+  "sku-200046": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200046.webp",
+    "size": 6040,
+    "w": 303,
+    "h": 408
+  },
+  "sku-200051": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200051.webp",
+    "size": 4016,
+    "w": 399,
+    "h": 432
+  },
+  "sku-200062": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200062.webp",
+    "size": 10008,
+    "w": 382,
+    "h": 415
+  },
+  "sku-200065": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200065.webp",
+    "size": 9940,
+    "w": 388,
+    "h": 422
+  },
+  "sku-200013": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200013.webp",
+    "size": 10986,
+    "w": 443,
+    "h": 271
+  },
+  "sku-200017": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200017.webp",
+    "size": 8648,
+    "w": 349,
+    "h": 431
+  },
+  "sku-200020": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200020.webp",
+    "size": 6532,
+    "w": 422,
+    "h": 433
+  },
+  "sku-200024": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200024.webp",
+    "size": 12534,
+    "w": 307,
+    "h": 416
+  },
+  "sku-200032": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200032.webp",
+    "size": 6964,
+    "w": 412,
+    "h": 377
+  },
+  "sku-200072": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200072.webp",
+    "size": 12426,
+    "w": 419,
+    "h": 386
+  },
+  "sku-200036": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200036.webp",
+    "size": 6020,
+    "w": 365,
+    "h": 424
+  },
+  "sku-200037": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200037.webp",
+    "size": 6834,
+    "w": 387,
+    "h": 423
+  },
+  "sku-200041": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200041.webp",
+    "size": 16060,
+    "w": 418,
+    "h": 404
+  },
+  "sku-200084": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200084.webp",
+    "size": 2926,
+    "w": 383,
+    "h": 193
+  },
+  "sku-200094": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200094.webp",
+    "size": 8568,
+    "w": 403,
+    "h": 434
+  },
+  "sku-200010": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200010.webp",
+    "size": 10408,
+    "w": 251,
+    "h": 408
+  },
+  "sku-200052": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200052.webp",
+    "size": 13766,
+    "w": 382,
+    "h": 415
+  },
+  "sku-200086": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200086.webp",
+    "size": 12744,
+    "w": 390,
+    "h": 423
+  },
+  "sku-200088": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200088.webp",
+    "size": 7448,
+    "w": 276,
+    "h": 424
+  },
+  "sku-200106": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200106.webp",
+    "size": 68788,
+    "w": 1000,
+    "h": 2133
+  },
+  "sku-200107": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200107.webp",
+    "size": 29726,
+    "w": 670,
+    "h": 860
+  },
+  "sku-200112": {
+    "url": "https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/sku-200112.webp",
+    "size": 52184,
+    "w": 1000,
+    "h": 1220
+  }
+}
