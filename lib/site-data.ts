@@ -1,5 +1,5 @@
 import { cache } from 'react'
-import { COMPANY_NAME, BRAND_NAME, TENANT_ID, getPublicSupabase } from './supabase'
+import { COMPANY_NAME, BRAND_NAME, TENANT_ID, getAdminSupabase, getPublicSupabase } from './supabase'
 
 export interface TenantSettings {
   id: string
@@ -135,7 +135,7 @@ function normalizeStringArray(raw: unknown): string[] {
 }
 
 export const getTenantSettings = cache(async (): Promise<TenantSettings> => {
-  const sb = getPublicSupabase()
+  const sb = getAdminSupabase() || getPublicSupabase()
   if (!sb) return DEFAULT_SETTINGS
 
   const { data } = await sb
