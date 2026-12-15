@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
-import { Mail, Phone, MapPin, Clock, Globe } from 'lucide-react'
+import { Mail, Phone, MapPin, Clock } from 'lucide-react'
 import { getTenantSettings } from '@/lib/site-data'
 import { COMPANY_NAME, SITE_URL } from '@/lib/supabase'
 import { InquiryForm } from '@/components/InquiryForm'
+import { SocialBrandIcon, getSocialMeta } from '@/components/SocialIcons'
 
 export const revalidate = 60
 
@@ -95,18 +96,21 @@ export default async function ContactPage() {
                     Official Social Channels
                   </span>
                   <div className="mt-2.5 flex flex-wrap gap-2">
-                    {socialEntries.map(([platform, url]) => (
-                      <a
-                        key={platform}
-                        href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-medium text-stone-800 capitalize hover:border-[#8B2626] hover:text-[#8B2626]"
-                      >
-                        <Globe className="h-3.5 w-3.5 text-[#8B2626]" />
-                        {platform}
-                      </a>
-                    ))}
+                    {socialEntries.map(([platform, url]) => {
+                      const meta = getSocialMeta(platform)
+                      return (
+                        <a
+                          key={platform}
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-medium text-stone-800 hover:border-[#8B2626] hover:text-[#8B2626]"
+                        >
+                          <SocialBrandIcon platform={platform} className="h-3.5 w-3.5 text-[#8B2626]" />
+                          {meta.label}
+                        </a>
+                      )
+                    })}
                   </div>
                 </div>
               )}

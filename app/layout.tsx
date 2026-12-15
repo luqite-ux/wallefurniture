@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
+import { FloatingSocialDock } from '@/components/FloatingSocialDock'
 import { TrackingScripts } from '@/components/TrackingScripts'
 import { JsonLd } from '@/components/JsonLd'
 import { getCategories, getTenantSettings } from '@/lib/site-data'
@@ -111,6 +112,7 @@ export default async function RootLayout({
         <Header settings={settings} categories={categories} />
         <main className="flex-1">{children}</main>
         <Footer settings={settings} categories={categories} />
+        <FloatingSocialDock socialLinks={settings.social_links} />
         <TrackingScripts
           tenantId={TENANT_ID}
           gtmId={settings.google_tag_manager_id}

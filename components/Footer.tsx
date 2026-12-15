@@ -1,10 +1,11 @@
 'use client'
 
 import Link from 'next/link'
-import { Mail, Phone, MapPin, Globe } from 'lucide-react'
+import { Mail, Phone, MapPin } from 'lucide-react'
 import type { CategoryRecord, TenantSettings } from '@/lib/site-data'
 import { BRAND_NAME, COMPANY_NAME } from '@/lib/supabase'
 import { trackContactClick } from '@/lib/analytics'
+import { SocialBrandIcon, getSocialMeta } from './SocialIcons'
 
 export function Footer({
   settings,
@@ -50,19 +51,22 @@ export function Footer({
             </p>
             {socialEntries.length > 0 && (
               <div className="flex flex-wrap gap-2 pt-1">
-                {socialEntries.map(([platform, url]) => (
-                  <a
-                    key={platform}
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackContactClick('social', platform)}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-stone-800 bg-stone-900 px-3 py-1.5 text-xs font-medium text-stone-300 capitalize transition-colors hover:border-[#8B2626] hover:text-white"
-                  >
-                    <Globe className="h-3.5 w-3.5 text-red-400" />
-                    {platform}
-                  </a>
-                ))}
+                {socialEntries.map(([platform, url]) => {
+                  const meta = getSocialMeta(platform)
+                  return (
+                    <a
+                      key={platform}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackContactClick('social', platform)}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-stone-800 bg-stone-900 px-3 py-1.5 text-xs font-medium text-stone-300 transition-colors hover:border-[#8B2626] hover:text-white"
+                    >
+                      <SocialBrandIcon platform={platform} className="h-3.5 w-3.5 text-red-400" />
+                      {meta.label}
+                    </a>
+                  )
+                })}
               </div>
             )}
           </div>
