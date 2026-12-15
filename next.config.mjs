@@ -40,17 +40,6 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: '/HOME', destination: '/', permanent: true },
-      { source: '/home', destination: '/', permanent: true },
-      { source: '/PRODUCT', destination: '/products', permanent: true },
-      { source: '/product', destination: '/products', permanent: true },
-      { source: '/ABOUTUS', destination: '/about', permanent: true },
-      { source: '/aboutus', destination: '/about', permanent: true },
-      { source: '/FAQ', destination: '/faq', permanent: true },
-      { source: '/NEW', destination: '/news', permanent: true },
-      { source: '/new', destination: '/news', permanent: true },
-      { source: '/NEWS', destination: '/news', permanent: true },
-      { source: '/CONTACT', destination: '/contact', permanent: true },
       ...legacyProductRedirects,
       ...legacyNewsRedirects,
     ]
