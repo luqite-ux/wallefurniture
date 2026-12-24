@@ -48,11 +48,15 @@ const nextConfig = {
     if (!/^https?:\/\//i.test(adminOrigin)) return { afterFiles: [] }
     return {
       afterFiles: [
+        { source: '/login', destination: `${adminOrigin}/login` },
+        { source: '/login/:path*', destination: `${adminOrigin}/login/:path*` },
         { source: '/change-password', destination: `${adminOrigin}/change-password` },
         { source: '/admin', destination: `${adminOrigin}/admin` },
         { source: '/admin/:path*', destination: `${adminOrigin}/admin/:path*` },
+        { source: '/api/auth/:path*', destination: `${adminOrigin}/api/auth/:path*` },
         { source: '/api/admin/:path*', destination: `${adminOrigin}/api/admin/:path*` },
         { source: '/api/content/:path*', destination: `${adminOrigin}/api/content/:path*` },
+        { source: '/api/site-content/:path*', destination: `${adminOrigin}/api/site-content/:path*` },
         { source: '/api/translate', destination: `${adminOrigin}/api/translate` },
         { source: '/api/translate/:path*', destination: `${adminOrigin}/api/translate/:path*` },
         { source: '/api/seo/:path*', destination: `${adminOrigin}/api/seo/:path*` },
