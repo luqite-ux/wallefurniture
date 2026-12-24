@@ -49,7 +49,7 @@ export function Header({
       } top-0 left-0 right-0 z-50 transition-all duration-300 ${
         transparentMode
           ? 'bg-transparent text-white'
-          : 'border-b border-stone-200 bg-white/95 text-stone-900 shadow-xs backdrop-blur-md'
+          : 'border-b-2 border-[#7C1D1D] bg-white text-stone-900'
       }`}
     >
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -69,7 +69,7 @@ export function Header({
             className={
               transparentMode
                 ? 'h-12 w-auto max-w-[150px] object-contain shrink-0'
-                : 'h-11 w-11 object-contain shrink-0'
+                : 'h-14 w-14 object-contain shrink-0'
             }
           />
         </Link>
