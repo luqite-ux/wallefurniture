@@ -30,14 +30,24 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getTenantSettings()
   const iconUrl = settings.favicon_url || settings.logo_url || '/favicon.ico'
+  const rawTitle = (settings.seo_title || '').trim()
+  const safeTitle =
+    rawTitle && rawTitle.length <= 64
+      ? rawTitle
+      : 'Walle Smart Furniture | Steel-Wood & Standing Desk Factory'
+  const rawDesc = (settings.seo_description || '').trim()
+  const safeDesc =
+    rawDesc && rawDesc.length <= 155
+      ? rawDesc
+      : 'ISO9001 & BSCI certified Changzhou manufacturer of steel-wood computer desks, electric standing desks, hall trees, and OEM/ODM export furniture.'
 
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: settings.seo_title,
-      template: `%s | ${BRAND_NAME}`,
+      default: safeTitle,
+      template: '%s | Walle',
     },
-    description: settings.seo_description,
+    description: safeDesc,
     keywords: settings.seo_keywords,
     icons: {
       icon: iconUrl,
@@ -49,14 +59,14 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: 'en_US',
       url: SITE_URL,
       siteName: BRAND_NAME,
-      title: settings.seo_title,
-      description: settings.seo_description,
+      title: safeTitle,
+      description: safeDesc,
       images: settings.logo_url ? [{ url: settings.logo_url, alt: BRAND_NAME }] : [],
     },
     twitter: {
       card: 'summary_large_image',
-      title: settings.seo_title,
-      description: settings.seo_description,
+      title: safeTitle,
+      description: safeDesc,
     },
     alternates: {
       canonical: SITE_URL,

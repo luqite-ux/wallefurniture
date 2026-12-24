@@ -16,13 +16,14 @@ export async function generateMetadata({
   const { slug } = await params
   const article = await getArticleBySlug(slug)
   if (!article) return { title: 'Article Not Found' }
+  const safeTitle = article.title.length <= 54 ? article.title : `${article.title.slice(0, 51).trim()}...`
   return {
-    title: article.title,
+    title: safeTitle,
     description: (article.summary || article.title).slice(0, 155),
     alternates: { canonical: `${SITE_URL}/news/${article.slug}` },
     openGraph: {
       type: 'article',
-      title: `${article.title} | ${BRAND_NAME}`,
+      title: `${safeTitle} | Walle`,
       description: (article.summary || article.title).slice(0, 155),
       images: article.featured_image ? [{ url: article.featured_image, alt: article.title }] : [],
     },

@@ -30,12 +30,15 @@ export async function generateMetadata({
     (product.overview_en || product.description_en || '').slice(0, 155) ||
     `${product.name_en} (${product.model || 'OEM/ODM'}) manufactured by ${COMPANY_NAME}.`
 
+  const baseTitle = `${product.name_en}${product.model ? ` (${product.model})` : ''}`
+  const safeTitle = baseTitle.length <= 54 ? baseTitle : product.name_en.slice(0, 54).trim()
+
   return {
-    title: `${product.name_en}${product.model ? ` (${product.model})` : ''}`,
+    title: safeTitle,
     description: desc,
     alternates: { canonical: `${SITE_URL}/products/${product.slug}` },
     openGraph: {
-      title: `${product.name_en} | ${BRAND_NAME}`,
+      title: `${safeTitle} | Walle`,
       description: desc,
       url: `${SITE_URL}/products/${product.slug}`,
       images: product.image_url ? [{ url: product.image_url, alt: product.name_en }] : [],
@@ -70,6 +73,25 @@ export default async function ProductDetailPage({
     product.standard || extra.certifications || 'ISO9001 Factory QC, BSCI Compliant, E0/E1 Panel Options'
   )
 
+  const rawSpecs = (extra.specifications && typeof extra.specifications === 'object'
+    ? (extra.specifications as Record<string, unknown>)
+    : {})
+  const specProperties = Object.entries(rawSpecs)
+    .filter(([, val]) => val !== null && val !== undefined && String(val).trim() !== '')
+    .map(([name, val]) => ({
+      '@type': 'PropertyValue',
+      name,
+      value: String(val),
+    }))
+
+  const additionalProperty = [
+    ...specProperties,
+    { '@type': 'PropertyValue', name: 'MOQ', value: moq },
+    { '@type': 'PropertyValue', name: 'Lead Time', value: leadTime },
+    { '@type': 'PropertyValue', name: 'Certifications', value: certification },
+    { '@type': 'PropertyValue', name: 'Container Loading', value: containerLoading },
+  ]
+
   const productLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -87,16 +109,7 @@ export default async function ProductDetailPage({
       '@type': 'Organization',
       name: COMPANY_NAME,
     },
-    offers: {
-      '@type': 'Offer',
-      url: `${SITE_URL}/products/${product.slug}`,
-      availability: 'https://schema.org/InStock',
-      businessFunction: 'http://purl.org/goodrelations/v1#Sell',
-      seller: {
-        '@type': 'Organization',
-        name: COMPANY_NAME,
-      },
-    },
+    additionalProperty,
   }
 
   const breadcrumbLd = {

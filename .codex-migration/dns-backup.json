@@ -1,0 +1,37 @@
+{
+  "domain": "wallefurniture.com",
+  "capturedAt": "2026-12-24T11:34:03.868Z",
+  "ns": [
+    "ns11.xincache.com",
+    "ns12.xincache.com"
+  ],
+  "a": [
+    "198.18.0.227"
+  ],
+  "wwwCname": [
+    "www.wallefurniture.com.queniuaa.com"
+  ],
+  "wwwA": [
+    "198.18.0.240"
+  ],
+  "mx": [
+    {
+      "exchange": "mx2.forwardemail.net",
+      "priority": 10,
+      "type": "MX"
+    },
+    {
+      "exchange": "mx1.forwardemail.net",
+      "priority": 10,
+      "type": "MX"
+    }
+  ],
+  "txt": [
+    [
+      "forward-email-site-verification=rkFUIpDe5L"
+    ],
+    [
+      "v=spf1 include:spf.forwardemail.net -all"
+    ]
+  ]
+}

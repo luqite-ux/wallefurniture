@@ -20,9 +20,9 @@ const R2_BASE =
   'https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d'
 
 export const metadata: Metadata = {
-  title: 'Factory Strength, Production Lines & Quality Certifications',
+  title: 'Factory Strength, Lines & QC Certifications',
   description:
-    'Explore Changzhou Walle Smart Furniture Co., Ltd. manufacturing facility: 6,000+ sqm plant, 5 production lines, CNC equipment, three-stage QC, ISO9001 & BSCI certifications.',
+    'Explore Walle Smart Furniture facility in Changzhou: 6,000+ sqm plant, 5 production lines, CNC equipment, 3-stage QC, ISO9001 & BSCI.',
   alternates: { canonical: `${SITE_URL}/factory` },
 }
 

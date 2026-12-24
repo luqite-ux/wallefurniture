@@ -12,7 +12,7 @@ const R2_BASE =
   'https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d'
 
 export const metadata: Metadata = {
-  title: 'Buyer FAQ — MOQ, OEM/ODM, Samples, Lead Time & Export QC',
+  title: 'Buyer FAQ — MOQ, OEM/ODM, Samples & Export QC',
   description: `Frequently asked questions for B2B furniture buyers sourcing steel-wood desks, standing desks, and shelves from ${COMPANY_NAME}.`,
   alternates: { canonical: `${SITE_URL}/faq` },
 }

@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "issue_id": "BACKEND-PROXY-ORIGIN-ROUNDTRIP",
+  "pass": false,
+  "phase": "formal",
+  "tenant_id": "951e96f6-bd77-4a57-8f4f-7cdd32040b0d",
+  "base_url": "https://wallefurniture.com",
+  "project_id": "prj_73ykL8Py3XgOejdDDN1268ZrCmxM",
+  "origin_hosts": [
+    "wallefurniture.com",
+    "www.wallefurniture.com"
+  ],
+  "site_deployment_id": "dpl_EzYGLndxvia7b8A4guu2rMfyXzi2",
+  "site_sha": "dff10e414c501f9bf8782267b0b982f1856803f2",
+  "environment_verification": [
+    {
+      "key": "NEXT_PUBLIC_TENANT_ID",
+      "environment_id": "hvdPsyywzUDdAIAI",
+      "target": "production",
+      "result": "VALUE_MATCH"
+    },
+    {
+      "key": "NEXT_PUBLIC_ADMIN_URL",
+      "environment_id": "k508OR87RM4GPIYg",
+      "target": "production",
+      "result": "VALUE_MATCH"
+    },
+    {
+      "key": "NEXT_PUBLIC_SUPABASE_URL",
+      "environment_id": "B9mecrGQ3cDCueL7",
+      "target": "production",
+      "result": "VALUE_MATCH"
+    },
+    {
+      "key": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "environment_id": "TKJVkUU5oFa3Xa0V",
+      "target": "production",
+      "result": "VALUE_MATCH"
+    },
+    {
+      "key": "SUPABASE_SERVICE_ROLE_KEY",
+      "environment_id": "ofgLx6snCDLWDDSS",
+      "target": "production",
+      "result": "VALUE_MATCH"
+    }
+  ],
+  "checks": {
+    "tenant_account": true,
+    "project_ownership": true,
+    "site_environment": true
+  },
+  "configuration": {
+    "changed": true,
+    "missing": [
+      "wallefurniture.com",
+      "www.wallefurniture.com"
+    ]
+  },
+  "status": "INSPECTED_ONLY"
+}

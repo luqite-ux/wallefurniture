@@ -12,9 +12,9 @@ const R2_BASE =
   'https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d'
 
 export const metadata: Metadata = {
-  title: 'Steel-Wood & Smart Furniture Product Catalog',
+  title: 'Steel-Wood & Smart Furniture Catalog',
   description:
-    'Browse factory-direct steel-wood computer desks, electric height-adjustable standing desks, hall trees, storage shelves, coffee tables, and vanity tables from Changzhou Walle Smart Furniture Co., Ltd.',
+    'Factory-direct steel-wood computer desks, electric standing desks, hall trees, shelves, and coffee tables from Walle Smart Furniture.',
   alternates: { canonical: `${SITE_URL}/products` },
 }
 

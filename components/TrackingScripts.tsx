@@ -89,7 +89,7 @@ fbq('track', 'PageView');`}
               width="1"
               style={{ display: 'none' }}
               src={`https://www.facebook.com/tr?id=${cleanPixel}&ev=PageView&noscript=1`}
-              alt=""
+              alt="Meta Pixel"
             />
           </noscript>
         </>

@@ -25,9 +25,9 @@ const EQUIPMENT_ROW_2 = [
 ]
 
 export const metadata: Metadata = {
-  title: 'About Changzhou Walle Smart Furniture Co., Ltd.',
+  title: 'About Walle Smart Furniture',
   description:
-    'Learn about Changzhou Walle Smart Furniture Co., Ltd., an ISO9001 & BSCI certified manufacturer of steel-wood office desks, standing desks, and modern furniture in Changzhou, China.',
+    'ISO9001 & BSCI certified Changzhou manufacturer of steel-wood office desks, standing desks, and modern OEM/ODM export furniture.',
   alternates: { canonical: `${SITE_URL}/about` },
 }
 
