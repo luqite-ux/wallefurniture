@@ -52,7 +52,7 @@ export function Header({
           : 'border-b-2 border-[#7C1D1D] bg-white text-stone-900'
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo only (1:1 matching original header, no redundant text) */}
         <Link
           href="/"

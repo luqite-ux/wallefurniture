@@ -87,8 +87,8 @@ export default async function HomePage() {
       <HeroSlider />
 
       {/* 2. About Us Section (1:1 matching original left-photo right-copy + 2018 / 6000+ / 100+) */}
-      <section className="py-16 sm:py-20 bg-white">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <section className="py-16 sm:py-22 bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-5">
@@ -150,7 +150,7 @@ export default async function HomePage() {
           />
           <div className="absolute inset-0 bg-black/15" />
         </div>
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 text-center">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <Reveal>
             <p className="text-xs font-semibold tracking-widest text-white drop-shadow">
               Service Process
@@ -189,7 +189,7 @@ export default async function HomePage() {
 
       {/* 4. SPECIALIZED PRODUCTION EQUIPMENT 8-Card Staggered Grid (1:1 matching original) */}
       <section className="py-16 sm:py-20 bg-white">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <h2 className="font-display text-xl font-bold tracking-wide text-stone-900 uppercase sm:text-2xl">
@@ -242,7 +242,7 @@ export default async function HomePage() {
 
       {/* 5. Why Choose Us ? 01–04 Cards (1:1 matching original light-gray section) */}
       <section className="py-16 sm:py-20 bg-[#F6F6F6]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mx-auto max-w-3xl text-center">
               <p className="text-xs font-semibold tracking-widest text-[#8B2626] uppercase">
@@ -274,12 +274,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. | Product Display (1:1 matching original alternating flagship showcase + 6 active non-empty categories) */}
-      <section className="py-16 sm:py-20 bg-white">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      {/* 6. | Product Display (1:1 matching original full-scale alternating showcase + 6 active non-empty categories) */}
+      <section className="py-16 sm:py-22 bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col justify-between gap-3 border-b border-stone-200 pb-4 sm:flex-row sm:items-end">
-              <h2 className="font-display text-2xl font-bold text-stone-900">
+              <h2 className="font-display text-2xl font-bold text-stone-900 sm:text-3xl">
                 <span className="text-[#8B2626] mr-2">|</span>Product Display
               </h2>
               <Link
@@ -290,21 +290,21 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            {/* Original 5 flagship alternating rows */}
-            <div className="mt-10 space-y-10">
+            {/* Original 5 flagship full-size borderless alternating rows */}
+            <div className="mt-14 space-y-20">
               {flagshipProducts.map((product, idx) => {
                 const reversed = idx % 2 === 1
                 return (
                   <div
                     key={product.id}
-                    className="grid grid-cols-1 items-center gap-8 rounded-lg border border-stone-200/80 bg-[#FAFAFA] p-5 sm:p-8 lg:grid-cols-12"
+                    className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
                   >
                     <div
-                      className={`lg:col-span-5 ${reversed ? 'lg:order-2' : 'lg:order-1'}`}
+                      className={`lg:col-span-6 ${reversed ? 'lg:order-2' : 'lg:order-1'}`}
                     >
                       <Link
                         href={`/products/${product.slug}`}
-                        className="block overflow-hidden rounded bg-white"
+                        className="block overflow-hidden rounded-xl bg-stone-50 shadow-xs"
                       >
                         <img
                           src={product.image_url || `${R2_BASE}/orig-174314025.webp`}
@@ -314,14 +314,14 @@ export default async function HomePage() {
                       </Link>
                     </div>
                     <div
-                      className={`lg:col-span-7 space-y-3 ${
+                      className={`lg:col-span-6 space-y-4 ${
                         reversed ? 'lg:order-1' : 'lg:order-2'
                       }`}
                     >
-                      <p className="text-xs font-semibold tracking-wider text-[#8B2626] uppercase">
-                        &mdash;&mdash; {product.category || 'Steel-Wood Office Furniture'}
+                      <p className="text-sm font-semibold text-stone-400">
+                        {product.category || 'Steel-Wood Office Furniture'}
                       </p>
-                      <h3 className="font-display text-xl font-bold text-stone-900 sm:text-2xl">
+                      <h3 className="font-display text-2xl font-bold text-stone-900 sm:text-3xl">
                         <Link
                           href={`/products/${product.slug}`}
                           className="hover:text-[#8B2626] transition-colors"
@@ -329,10 +329,11 @@ export default async function HomePage() {
                           {product.name_en}
                         </Link>
                       </h3>
+                      <div className="h-0.5 w-10 bg-[#8B2626]" />
                       <p className="text-sm leading-relaxed text-stone-600">
                         {product.description_en || product.overview_en}
                       </p>
-                      <div className="flex flex-wrap gap-4 pt-1 text-xs text-stone-500">
+                      <div className="flex flex-wrap gap-3 text-xs text-stone-500">
                         <span>SKU: {product.model}</span>
                         <span>&middot;</span>
                         <span>MOQ: 50–100 pcs</span>
@@ -342,7 +343,7 @@ export default async function HomePage() {
                       <div className="pt-2">
                         <Link
                           href={`/products/${product.slug}`}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#8B2626] uppercase hover:underline"
+                          className="inline-flex items-center rounded bg-[#8B2626] px-6 py-2.5 text-xs font-bold tracking-wider text-white uppercase shadow-md shadow-red-950/20 transition-colors hover:bg-[#6D1B1B]"
                         >
                           VIEW MORE &gt;
                         </Link>
@@ -398,7 +399,7 @@ export default async function HomePage() {
       {/* 7. News and Information (1:1 matching original) */}
       {latestArticles.length > 0 && (
         <section className="py-16 sm:py-20 bg-[#F6F6F6]">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="flex items-end justify-between border-b border-stone-200 pb-4">
                 <div>
@@ -464,7 +465,7 @@ export default async function HomePage() {
 
       {/* 8. FAQ ? Section (1:1 matching original) */}
       <section className="py-16 sm:py-20 bg-white">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex items-end justify-between border-b border-stone-200 pb-4">
               <div>
@@ -512,7 +513,7 @@ export default async function HomePage() {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/70 to-black/85" />
         </div>
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
             <div className="lg:col-span-5 space-y-4">
               <p className="text-xs font-bold tracking-widest text-red-400 uppercase">
