@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2, Globe2, MapPin, Users, Factory } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { COMPANY_NAME, SITE_URL } from '@/lib/supabase'
 import { Reveal } from '@/components/Reveal'
 
@@ -8,6 +8,20 @@ export const revalidate = 60
 
 const R2_BASE =
   'https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d'
+
+const EQUIPMENT_ROW_1 = [
+  { value: '3', label: 'Specialized Production Workshops' },
+  { value: '3', label: 'Fully Automated Production Lines' },
+  { value: '2', label: 'Customizable Flexible Production Lines' },
+  { value: '70%', label: 'Automation Rate' },
+]
+
+const EQUIPMENT_ROW_2 = [
+  { value: '1000', label: 'Monthly Production Capacity (units)' },
+  { value: '400', label: 'Daily Production Capacity (units)' },
+  { value: '2,000,000', label: 'Maximum Order Size (RMB)' },
+  { value: '30', label: 'Standard Production Cycle (days)' },
+]
 
 export const metadata: Metadata = {
   title: 'About Changzhou Walle Smart Furniture Co., Ltd.',
@@ -19,101 +33,105 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="bg-white">
-      <section className="relative overflow-hidden bg-stone-950 text-white">
+      {/* Top Banner */}
+      <section className="relative overflow-hidden bg-stone-900 text-white">
         <div className="absolute inset-0">
           <img
             src={`${R2_BASE}/orig-bg-174326597.webp`}
-            alt="About Changzhou Walle Smart Furniture Co., Ltd."
-            className="h-full w-full object-cover opacity-45"
+            alt={`About ${COMPANY_NAME}`}
+            className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/35" />
+          <div className="absolute inset-0 bg-black/50" />
         </div>
-        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
-          <p className="text-xs font-bold tracking-widest text-red-400 uppercase">Company Profile</p>
-          <h1 className="mt-3 max-w-3xl font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
-            About {COMPANY_NAME}
+        <div className="relative mx-auto max-w-7xl px-4 py-18 sm:px-6 lg:px-8 lg:py-22">
+          <nav aria-label="Breadcrumb" className="text-xs font-medium tracking-wider text-stone-300 uppercase">
+            <Link href="/" className="hover:text-white">
+              HOME
+            </Link>
+            <span className="mx-2">&gt;</span>
+            <span className="text-white">ABOUT US</span>
+          </nav>
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            ABOUT US
           </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-stone-300 sm:text-base">
-            A dedicated OEM/ODM source manufacturer of steel-wood office furniture and smart ergonomic desks serving international brands and cross-border retailers across North America, Europe, and Japan.
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone-200">
+            {COMPANY_NAME} — OEM/ODM source manufacturer of steel-and-wood office furniture and smart height-adjustable desks in Changzhou, China.
           </p>
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      {/* Company Overview matching original ABOUT US page */}
+      <section className="py-16 sm:py-20 bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-6 space-y-5 text-sm leading-relaxed text-stone-700 sm:text-base">
-                <h2 className="font-display text-2xl font-bold text-stone-900 sm:text-3xl">
-                  Strategic Changzhou Manufacturing Base for Global Export
-                </h2>
-                <p>
-                  {COMPANY_NAME} is located in Changzhou Economic Development Zone, Jiangsu Province—one of China&rsquo;s premier hubs for compact export furniture manufacturing. Situated just 110 km from both Shanghai and Nanjing, our facility provides fast, cost-efficient container consolidation and export logistics.
-                </p>
-                <p>
-                  Spanning over 6,000 square meters with more than 100 skilled employees, an in-house R&amp;D design team, and a dedicated pre-shipment inspection team, we focus on steel-wood computer desks, electric height-adjustable standing desks, dining and coffee tables, hall trees, storage racks, and modern apartment furniture.
-                </p>
-                <p>
-                  Guided by ISO9001 quality management and BSCI social compliance, we help global wholesalers, furniture importers, and e-commerce brands launch competitive, space-efficient furniture lines with consistent build quality.
-                </p>
+              <div className="lg:col-span-5">
+                <img
+                  src={`${R2_BASE}/orig-174314265.webp`}
+                  alt={`${COMPANY_NAME} factory exterior`}
+                  className="aspect-[16/10] w-full rounded-lg object-cover shadow-sm"
+                />
               </div>
-              <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-                <img
-                  src={`${R2_BASE}/factory-exterior.webp`}
-                  alt="Changzhou Walle Smart Furniture factory exterior"
-                  className="col-span-2 aspect-[16/9] w-full rounded-2xl border border-stone-200 object-cover"
-                />
-                <img
-                  src={`${R2_BASE}/factory-showroom.webp`}
-                  alt="Walle Smart Furniture sample showroom"
-                  className="aspect-[4/3] w-full rounded-2xl border border-stone-200 object-cover"
-                />
-                <img
-                  src={`${R2_BASE}/factory-packing-2.webp`}
-                  alt="Export warehouse ready for container loading"
-                  className="aspect-[4/3] w-full rounded-2xl border border-stone-200 object-cover"
-                />
+              <div className="lg:col-span-7 space-y-4">
+                <p className="text-xs font-semibold tracking-wider text-[#8B2626] uppercase">
+                  About Us
+                </p>
+                <h2 className="font-display text-2xl font-bold text-stone-900 sm:text-3xl">
+                  {COMPANY_NAME}
+                </h2>
+                <p className="text-sm leading-relaxed text-stone-600">
+                  {COMPANY_NAME} was established in 2018 and is located in Changzhou, Jiangsu Province. The factory covers an area of over 6,000 square meters and is equipped with advanced production lines and large-scale manufacturing capabilities. The company currently employs more than 100 people and boasts an experienced design and R&amp;D team.
+                </p>
+                <p className="text-sm leading-relaxed text-stone-600">
+                  As a professional manufacturer of steel-and-wood office furniture, our core products include steel-and-wood computer desks, dining tables, coffee tables, storage cabinets, display racks, and pneumatic/electric smart height-adjustable desks. Our primary markets include the United States, Canada, Europe, and Japan.
+                </p>
+                <div className="flex flex-wrap gap-10 pt-3">
+                  <div>
+                    <p className="font-display text-3xl font-bold text-stone-900">2018</p>
+                    <p className="text-xs text-stone-500">The company was established in</p>
+                  </div>
+                  <div>
+                    <p className="font-display text-3xl font-bold text-stone-900">6000+</p>
+                    <p className="text-xs text-stone-500">Factory Floor Area (m&sup2;)</p>
+                  </div>
+                  <div>
+                    <p className="font-display text-3xl font-bold text-stone-900">100+</p>
+                    <p className="text-xs text-stone-500">Experienced Professional Staff</p>
+                  </div>
+                </div>
               </div>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="py-16 bg-[#FAF8F5] border-y border-stone-200">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      {/* SPECIALIZED PRODUCTION EQUIPMENT 8-Card Matrix (matching original ABOUT US page) */}
+      <section className="py-16 sm:py-20 bg-[#F6F6F6]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  icon: Factory,
-                  title: 'Source Manufacturer',
-                  desc: 'Direct factory pricing with 3 automated production lines and 2 custom OEM/ODM lines.',
-                },
-                {
-                  icon: Users,
-                  title: '100+ Skilled Team',
-                  desc: 'In-house product engineers, CNC operators, powder-coating specialists, and QC inspectors.',
-                },
-                {
-                  icon: Globe2,
-                  title: 'Global Export Focus',
-                  desc: 'Proven export experience serving buyers in the USA, Canada, Europe, and Japan.',
-                },
-                {
-                  icon: MapPin,
-                  title: '110 km to Shanghai',
-                  desc: 'Convenient access to Shanghai and Changzhou ports for 20GP/40HQ container shipments.',
-                },
-              ].map((card) => (
-                <div
-                  key={card.title}
-                  className="rounded-2xl border border-stone-200 bg-white p-6"
-                >
-                  <card.icon className="h-6 w-6 text-[#8B2626]" />
-                  <h3 className="mt-4 font-display text-base font-bold text-stone-900">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-stone-600">{card.desc}</p>
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <h2 className="font-display text-xl font-bold tracking-wide text-stone-900 uppercase sm:text-2xl">
+                SPECIALIZED PRODUCTION EQUIPMENT
+              </h2>
+              <p className="text-xs text-stone-500">
+                Certified under the ISO 9001 International Quality Management System and BSCI
+              </p>
+            </div>
+            <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-5">
+              {EQUIPMENT_ROW_1.map((stat) => (
+                <div key={stat.label} className="rounded bg-white p-5 border border-stone-200/70">
+                  <p className="font-display text-2xl font-bold text-stone-900">{stat.value}</p>
+                  <p className="mt-2 text-xs text-stone-600">{stat.label}</p>
+                </div>
+              ))}
+              <div className="hidden lg:block" />
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-5">
+              <div className="hidden lg:block" />
+              {EQUIPMENT_ROW_2.map((stat) => (
+                <div key={stat.label} className="rounded bg-white p-5 border border-stone-200/70">
+                  <p className="font-display text-2xl font-bold text-stone-900">{stat.value}</p>
+                  <p className="mt-2 text-xs text-stone-600">{stat.label}</p>
                 </div>
               ))}
             </div>
@@ -121,45 +139,33 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <Reveal>
-            <div className="rounded-2xl bg-stone-950 p-8 text-white sm:p-12 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-2xl space-y-2">
-                <h2 className="font-display text-2xl font-bold sm:text-3xl">
-                  Looking for a Reliable Steel-Wood Furniture OEM/ODM Partner?
-                </h2>
-                <p className="text-sm text-stone-300">
-                  Review our full factory equipment gallery or contact our sales team for catalog sheets and sample arrangements.
-                </p>
-                <div className="flex flex-wrap gap-4 pt-2 text-xs text-stone-300">
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="h-4 w-4 text-red-400" /> MOQ 50–100 pcs
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="h-4 w-4 text-red-400" /> 7-Day Standard Samples
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="h-4 w-4 text-red-400" /> 30-Day Bulk Lead Time
-                  </span>
-                </div>
+      {/* Factory Photos Preview */}
+      <section className="py-16 sm:py-20 bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex items-end justify-between mb-8">
+            <h2 className="font-display text-2xl font-bold text-stone-900">
+              Manufacturing &amp; Export Facilities
+            </h2>
+            <Link
+              href="/factory"
+              className="inline-flex items-center gap-1 text-xs font-bold tracking-wider text-[#8B2626] uppercase hover:underline"
+            >
+              Full Factory &amp; QC Tour <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { src: `${R2_BASE}/factory-cnc.webp`, label: 'CNC Cutting Workshop' },
+              { src: `${R2_BASE}/factory-edgebanding.webp`, label: 'Edge Banding Line' },
+              { src: `${R2_BASE}/factory-parts-warehouse.webp`, label: 'Components Warehouse' },
+              { src: `${R2_BASE}/factory-packing-1.webp`, label: 'Export Packing & Loading' },
+            ].map((item) => (
+              <div key={item.label} className="overflow-hidden rounded-lg border border-stone-200">
+                <img src={item.src} alt={item.label} className="aspect-[4/3] w-full object-cover" />
+                <p className="p-3 text-center text-xs font-semibold text-stone-800">{item.label}</p>
               </div>
-              <div className="flex flex-wrap gap-3 shrink-0">
-                <Link
-                  href="/factory"
-                  className="inline-flex items-center gap-2 rounded-lg border border-stone-600 px-5 py-3 text-sm font-semibold text-white hover:bg-stone-800"
-                >
-                  Factory &amp; QC
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#8B2626] px-5 py-3 text-sm font-semibold text-white hover:bg-[#6D1B1B]"
-                >
-                  Contact Sales <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-          </Reveal>
+            ))}
+          </div>
         </div>
       </section>
     </div>
