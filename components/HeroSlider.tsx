@@ -71,7 +71,7 @@ export function HeroSlider() {
             alt={slide.alt}
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/15" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/20 to-transparent" />
         </div>
       ))}
 

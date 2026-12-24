@@ -48,15 +48,15 @@ export function Header({
         isHome ? 'fixed' : 'sticky'
       } top-0 left-0 right-0 z-50 transition-all duration-300 ${
         transparentMode
-          ? 'bg-gradient-to-b from-black/55 to-transparent text-white'
+          ? 'bg-transparent text-white'
           : 'border-b border-stone-200 bg-white/95 text-stone-900 shadow-xs backdrop-blur-md'
       }`}
     >
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Logo matching original site */}
+      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Logo only (1:1 matching original header, no redundant text) */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B2626]"
+          className="flex items-center rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B2626]"
           aria-label={`${BRAND_NAME} Home`}
         >
           <img
@@ -66,19 +66,16 @@ export function Header({
                 : settings.logo_url || `${R2_BASE}/orig-174314122.webp`
             }
             alt={`${BRAND_NAME} Logo`}
-            className="h-11 w-11 object-contain shrink-0"
+            className={
+              transparentMode
+                ? 'h-12 w-auto max-w-[150px] object-contain shrink-0'
+                : 'h-11 w-11 object-contain shrink-0'
+            }
           />
-          <span
-            className={`hidden text-sm font-bold tracking-wider uppercase sm:inline ${
-              transparentMode ? 'text-white' : 'text-stone-900'
-            }`}
-          >
-            WALLE
-          </span>
         </Link>
 
-        {/* Centered Desktop Navigation (1:1 matching original uppercase nav bar) */}
-        <nav aria-label="Main Navigation" className="hidden items-center gap-1 lg:flex">
+        {/* Clean uppercase navigation matching original site */}
+        <nav aria-label="Main Navigation" className="hidden items-center gap-6 lg:flex">
           {NAV_LINKS.map((item) => {
             const active =
               item.href === '/'
@@ -87,10 +84,10 @@ export function Header({
 
             const linkClass = transparentMode
               ? active
-                ? 'text-white border-b-2 border-[#8B2626]'
-                : 'text-white/90 hover:text-white'
+                ? 'text-white font-bold'
+                : 'text-white/95 hover:text-white'
               : active
-                ? 'text-[#8B2626] border-b-2 border-[#8B2626]'
+                ? 'text-[#8B2626] font-bold'
                 : 'text-stone-700 hover:text-[#8B2626]'
 
             if (item.hasDropdown && categories.length > 0) {
@@ -103,7 +100,7 @@ export function Header({
                 >
                   <Link
                     href={item.href}
-                    className={`inline-flex items-center gap-1 px-4 py-2 text-xs font-semibold tracking-wider transition-colors ${linkClass}`}
+                    className={`inline-flex items-center gap-1 py-2 text-sm font-semibold tracking-wide transition-colors ${linkClass}`}
                   >
                     {item.label}
                     <ChevronDown className="h-3.5 w-3.5 opacity-80" />
@@ -140,7 +137,7 @@ export function Header({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`px-4 py-2 text-xs font-semibold tracking-wider transition-colors ${linkClass}`}
+                className={`py-2 text-sm font-semibold tracking-wide transition-colors ${linkClass}`}
               >
                 {item.label}
               </Link>
@@ -148,28 +145,20 @@ export function Header({
           })}
         </nav>
 
-        {/* Right Quote CTA + Mobile toggle */}
-        <div className="flex items-center gap-3">
-          <Link
-            href="/contact"
-            className="hidden sm:inline-flex items-center rounded bg-[#8B2626] px-4 py-2 text-xs font-semibold tracking-wider text-white uppercase transition-colors hover:bg-[#6D1B1B]"
-          >
-            Inquiry
-          </Link>
-          <button
-            type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            className={`inline-flex items-center justify-center rounded border p-2 lg:hidden ${
-              transparentMode
-                ? 'border-white/40 text-white hover:bg-white/10'
-                : 'border-stone-300 text-stone-800 hover:bg-stone-50'
-            }`}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
+        {/* Mobile menu button only */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((v) => !v)}
+          className={`inline-flex items-center justify-center rounded border p-2 lg:hidden ${
+            transparentMode
+              ? 'border-white/50 text-white hover:bg-white/10'
+              : 'border-stone-300 text-stone-800 hover:bg-stone-50'
+          }`}
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
 
       {/* Mobile drawer */}
