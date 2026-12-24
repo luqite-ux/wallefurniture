@@ -34,8 +34,16 @@ export default function FaqPage() {
     <div className="bg-[#FAF8F5] min-h-screen">
       <JsonLd data={faqLd} />
 
-      <section className="bg-stone-950 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+      <section className="relative overflow-hidden bg-stone-950 text-white">
+        <div className="absolute inset-0">
+          <img
+            src="https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/orig-bg-174314084.webp"
+            alt="Frequently Asked Questions"
+            className="h-full w-full object-cover opacity-50"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/35" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
           <p className="text-xs font-bold tracking-widest text-red-400 uppercase">
             B2B Sourcing Guide
           </p>

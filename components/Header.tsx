@@ -69,7 +69,7 @@ export function Header({
             className={
               transparentMode
                 ? 'h-12 w-auto max-w-[150px] object-contain shrink-0'
-                : 'h-14 w-14 object-contain shrink-0'
+                : 'h-14 w-14 rounded-full object-cover shrink-0'
             }
           />
         </Link>

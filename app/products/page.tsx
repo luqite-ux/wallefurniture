@@ -48,8 +48,16 @@ export default async function ProductsPage({
     <div className="bg-[#FAF8F5] min-h-screen">
       <JsonLd data={breadcrumbLd} />
 
-      <section className="border-b border-stone-200 bg-stone-950 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
+      <section className="relative overflow-hidden border-b border-stone-200 bg-stone-950 text-white">
+        <div className="absolute inset-0">
+          <img
+            src="https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d/orig-bg-174314330.webp"
+            alt="Walle Smart Furniture Product Catalog"
+            className="h-full w-full object-cover opacity-45"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/50 to-black/30" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-18">
           <nav aria-label="Breadcrumb" className="text-xs text-stone-400">
             <Link href="/" className="hover:text-white">
               Home

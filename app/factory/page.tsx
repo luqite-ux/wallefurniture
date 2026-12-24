@@ -63,8 +63,16 @@ export default function FactoryPage() {
   return (
     <div className="bg-white">
       {/* Header Banner */}
-      <section className="bg-stone-950 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+      <section className="relative overflow-hidden bg-stone-950 text-white">
+        <div className="absolute inset-0">
+          <img
+            src={`${R2_BASE}/orig-bg-174326598.webp`}
+            alt="Changzhou Walle Smart Furniture Factory & Quality Control"
+            className="h-full w-full object-cover opacity-45"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/35" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
           <p className="text-xs font-bold tracking-widest text-red-400 uppercase">
             Verified OEM/ODM Manufacturer
           </p>

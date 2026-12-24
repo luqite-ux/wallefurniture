@@ -30,7 +30,7 @@ export function Reveal({
           }
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.01, rootMargin: '60px 0px 60px 0px' }
     )
     observer.observe(el)
     return () => observer.disconnect()

@@ -114,23 +114,23 @@ export default async function HomePage() {
                 <div className="flex flex-wrap items-center gap-8 pt-4">
                   <Link
                     href="/about"
-                    className="inline-flex items-center gap-2 rounded bg-[#8B2626] px-6 py-3 text-xs font-semibold tracking-wider text-white uppercase transition-colors hover:bg-[#6D1B1B]"
+                    className="inline-flex items-center gap-2 rounded bg-[#8B2626] px-7 py-3.5 text-xs font-semibold tracking-wider text-white uppercase shadow-md shadow-red-950/20 transition-colors hover:bg-[#6D1B1B]"
                   >
-                    VIEW MORE
                     <ArrowRight className="h-3.5 w-3.5" />
+                    VIEW MORE
                   </Link>
                   <div className="flex flex-wrap items-center gap-7 sm:gap-10">
                     <div>
                       <p className="font-display text-2xl font-bold text-stone-900">2018</p>
-                      <p className="text-[11px] text-stone-500">Established</p>
+                      <p className="text-[11px] leading-tight text-stone-500">The company was<br />established in</p>
                     </div>
                     <div>
                       <p className="font-display text-2xl font-bold text-stone-900">6000+</p>
-                      <p className="text-[11px] text-stone-500">Factory Area (m&sup2;)</p>
+                      <p className="text-[11px] leading-tight text-stone-500">Factory<br />Floor Area (m&sup2;)</p>
                     </div>
                     <div>
                       <p className="font-display text-2xl font-bold text-stone-900">100+</p>
-                      <p className="text-[11px] text-stone-500">Professional Staff</p>
+                      <p className="text-[11px] leading-tight text-stone-500">Experienced<br />Professional Staff</p>
                     </div>
                   </div>
                 </div>
@@ -141,43 +141,43 @@ export default async function HomePage() {
       </section>
 
       {/* 3. Full-width Dark "Provide One-Stop Service" 7-Step Process Banner (1:1 matching original) */}
-      <section className="relative overflow-hidden bg-stone-900 py-14 sm:py-16 text-white">
+      <section className="relative overflow-hidden bg-stone-900 py-16 sm:py-20 text-white">
         <div className="absolute inset-0">
           <img
-            src={`${R2_BASE}/factory-showroom.webp`}
+            src={`${R2_BASE}/orig-bg-174314206.webp`}
             alt="One-Stop OEM/ODM Furniture Service Process"
-            className="h-full w-full object-cover opacity-25"
+            className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-stone-950/75" />
+          <div className="absolute inset-0 bg-black/45" />
         </div>
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 text-center">
           <Reveal>
-            <p className="text-xs font-medium tracking-widest text-stone-300 uppercase">
+            <p className="text-xs font-semibold tracking-widest text-white/90">
               Service Process
             </p>
             <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Provide One-Stop Service
             </h2>
 
-            <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-7">
+            <div className="mt-10 grid grid-cols-2 gap-y-8 gap-x-4 sm:grid-cols-4 lg:grid-cols-7">
               {SERVICE_STEPS.map((step, idx) => (
                 <div key={step.label} className="relative flex flex-col items-center">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white p-3 shadow-md">
+                  <div className="flex h-22 w-22 items-center justify-center rounded-full bg-white p-3.5 shadow-lg">
                     <img
                       src={step.icon}
                       alt={step.label}
-                      className="h-9 w-9 object-contain"
+                      className="h-12 w-12 object-contain"
                     />
                   </div>
                   {idx < SERVICE_STEPS.length - 1 && (
                     <span
                       aria-hidden="true"
-                      className="hidden lg:block absolute -right-4 top-6 text-lg text-white/70"
+                      className="hidden lg:block absolute -right-4 top-8 text-xl font-bold text-white"
                     >
                       &rarr;
                     </span>
                   )}
-                  <p className="mt-3 text-xs font-medium leading-snug text-stone-100">
+                  <p className="mt-4 max-w-[130px] text-xs font-semibold leading-snug text-white drop-shadow-xs">
                     {step.label}
                   </p>
                 </div>
@@ -502,35 +502,41 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 9. PLEASE FEEL FREE TO CONTACT US + Direct B2B Inquiry */}
-      <section className="py-16 sm:py-20 bg-[#F6F6F6] border-t border-stone-200">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <Reveal>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
-              <div className="lg:col-span-5 space-y-4">
-                <p className="text-xs font-bold tracking-widest text-[#8B2626] uppercase">
-                  PLEASE FEEL FREE TO CONTACT US
-                </p>
-                <h2 className="font-display text-2xl font-bold text-stone-900 sm:text-3xl">
-                  Focusing on the R&amp;D and Manufacturing of Steel-and-Wood Office Furniture
-                </h2>
-                <p className="text-sm leading-relaxed text-stone-600">
-                  We&rsquo;re pleased to receive your inquiry and will reply with wholesale pricing, MOQ, and container loading estimates within 24 business hours.
-                </p>
-                <div className="pt-2">
-                  <Link
-                    href="/factory"
-                    className="inline-flex items-center gap-1.5 rounded bg-[#8B2626] px-5 py-2.5 text-xs font-semibold tracking-wider text-white uppercase hover:bg-[#6D1B1B]"
-                  >
-                    Factory &amp; Certifications &gt;
-                  </Link>
-                </div>
-              </div>
-              <div className="lg:col-span-7 rounded-xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-                <InquiryForm captchaScope="home-inquiry" compact />
+      {/* 9. PLEASE FEEL FREE TO CONTACT US Banner + Direct B2B Inquiry */}
+      <section className="relative overflow-hidden bg-stone-950 py-16 sm:py-20 text-white">
+        <div className="absolute inset-0">
+          <img
+            src={`${R2_BASE}/orig-bg-174314084.webp`}
+            alt="Contact Changzhou Walle Smart Furniture Co., Ltd."
+            className="h-full w-full object-cover object-left opacity-55"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/70 to-black/85" />
+        </div>
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
+            <div className="lg:col-span-5 space-y-4">
+              <p className="text-xs font-bold tracking-widest text-red-400 uppercase">
+                PLEASE FEEL FREE TO CONTACT US
+              </p>
+              <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+                Focusing on the R&amp;D and Manufacturing of Steel-and-Wood Office Furniture
+              </h2>
+              <p className="text-sm leading-relaxed text-stone-200">
+                We&rsquo;re pleased to receive your inquiry and will reply with wholesale pricing, MOQ, and container loading estimates within 24 business hours.
+              </p>
+              <div className="pt-2">
+                <Link
+                  href="/factory"
+                  className="inline-flex items-center gap-1.5 rounded bg-[#8B2626] px-5 py-2.5 text-xs font-semibold tracking-wider text-white uppercase hover:bg-[#6D1B1B]"
+                >
+                  Factory &amp; Certifications &gt;
+                </Link>
               </div>
             </div>
-          </Reveal>
+            <div className="lg:col-span-7 rounded-xl border border-stone-200 bg-white p-6 sm:p-8 text-stone-900 shadow-xl">
+              <InquiryForm captchaScope="home-inquiry" compact />
+            </div>
+          </div>
         </div>
       </section>
     </div>

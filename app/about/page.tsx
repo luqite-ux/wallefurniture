@@ -19,8 +19,16 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="bg-white">
-      <section className="bg-stone-950 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+      <section className="relative overflow-hidden bg-stone-950 text-white">
+        <div className="absolute inset-0">
+          <img
+            src={`${R2_BASE}/orig-bg-174326597.webp`}
+            alt="About Changzhou Walle Smart Furniture Co., Ltd."
+            className="h-full w-full object-cover opacity-45"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/35" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
           <p className="text-xs font-bold tracking-widest text-red-400 uppercase">Company Profile</p>
           <h1 className="mt-3 max-w-3xl font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
             About {COMPANY_NAME}
