@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { COMPANY_NAME, SITE_URL } from '@/lib/supabase'
 import { Reveal } from '@/components/Reveal'
+import { InnerPageBanner } from '@/components/InnerPageBanner'
 
 export const revalidate = 60
 
@@ -33,32 +34,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="bg-white">
-      {/* Top Banner */}
-      <section className="relative overflow-hidden bg-stone-900 text-white">
-        <div className="absolute inset-0">
-          <img
-            src={`${R2_BASE}/orig-bg-174326597.webp`}
-            alt={`About ${COMPANY_NAME}`}
-            className="h-full w-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-black/50" />
-        </div>
-        <div className="relative mx-auto max-w-7xl px-4 py-18 sm:px-6 lg:px-8 lg:py-22">
-          <nav aria-label="Breadcrumb" className="text-xs font-medium tracking-wider text-stone-300 uppercase">
-            <Link href="/" className="hover:text-white">
-              HOME
-            </Link>
-            <span className="mx-2">&gt;</span>
-            <span className="text-white">ABOUT US</span>
-          </nav>
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            ABOUT US
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone-200">
-            {COMPANY_NAME} — OEM/ODM source manufacturer of steel-and-wood office furniture and smart height-adjustable desks in Changzhou, China.
-          </p>
-        </div>
-      </section>
+      <InnerPageBanner title="ABOUT US" breadcrumbLabel="ABOUT US" />
 
       {/* Company Overview matching original ABOUT US page */}
       <section className="py-16 sm:py-20 bg-white">

@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { WALLE_FAQS } from '@/lib/faq-data'
 import { COMPANY_NAME, SITE_URL } from '@/lib/supabase'
 import { JsonLd } from '@/components/JsonLd'
+import { InnerPageBanner } from '@/components/InnerPageBanner'
 
 export const revalidate = 60
 
@@ -36,31 +37,7 @@ export default function FaqPage() {
     <div className="bg-white min-h-screen">
       <JsonLd data={faqLd} />
 
-      <section className="relative overflow-hidden bg-stone-900 text-white">
-        <div className="absolute inset-0">
-          <img
-            src={`${R2_BASE}/orig-bg-174314084.webp`}
-            alt="Frequently Asked Questions"
-            className="h-full w-full object-cover object-left"
-          />
-          <div className="absolute inset-0 bg-black/50" />
-        </div>
-        <div className="relative mx-auto max-w-7xl px-4 py-18 sm:px-6 lg:px-8 lg:py-22">
-          <nav aria-label="Breadcrumb" className="text-xs font-medium tracking-wider text-stone-300 uppercase">
-            <Link href="/" className="hover:text-white">
-              HOME
-            </Link>
-            <span className="mx-2">&gt;</span>
-            <span className="text-white">FAQ</span>
-          </nav>
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            Frequently Asked Questions
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm text-stone-200">
-            Clear answers on MOQ, OEM/ODM customization, samples, container loading, production lead times, and pre-shipment QC.
-          </p>
-        </div>
-      </section>
+      <InnerPageBanner title="FAQ" breadcrumbLabel="FAQ" />
 
       <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8 space-y-12">
         {categories.map((cat) => (

@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { Mail, Phone, MapPin, Clock } from 'lucide-react'
 import { getTenantSettings } from '@/lib/site-data'
-import { COMPANY_NAME, SITE_URL } from '@/lib/supabase'
+import { BRAND_NAME, COMPANY_NAME, SITE_URL } from '@/lib/supabase'
 import { InquiryForm } from '@/components/InquiryForm'
+import { InnerPageBanner } from '@/components/InnerPageBanner'
 import { SocialBrandIcon, getSocialMeta } from '@/components/SocialIcons'
 
 export const revalidate = 60
@@ -25,84 +24,44 @@ export default async function ContactPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <section className="relative overflow-hidden bg-stone-900 text-white">
-        <div className="absolute inset-0">
-          <img
-            src={`${R2_BASE}/orig-bg-174314084.webp`}
-            alt={`Contact ${COMPANY_NAME}`}
-            className="h-full w-full object-cover object-left"
-          />
-          <div className="absolute inset-0 bg-black/50" />
-        </div>
-        <div className="relative mx-auto max-w-7xl px-4 py-18 sm:px-6 lg:px-8 lg:py-22">
-          <nav aria-label="Breadcrumb" className="text-xs font-medium tracking-wider text-stone-300 uppercase">
-            <Link href="/" className="hover:text-white">
-              HOME
-            </Link>
-            <span className="mx-2">&gt;</span>
-            <span className="text-white">CONTACT</span>
-          </nav>
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            CONTACT
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm text-stone-200">
-            Connect directly with {COMPANY_NAME} for wholesale price lists, OEM/ODM drawings, sample requests, and 20GP/40HQ container loading plans.
-          </p>
-        </div>
-      </section>
+      <InnerPageBanner title="CONTACT" breadcrumbLabel="CONTACT" />
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-xl border border-stone-200 bg-[#FAFAFA] p-7 space-y-5">
-              <h2 className="font-display text-lg font-bold text-stone-900">{COMPANY_NAME}</h2>
-              <div className="space-y-4 text-sm text-stone-600">
-                <div className="flex items-start gap-3">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#8B2626]" />
-                  <div>
-                    <span className="block text-xs font-semibold uppercase text-stone-500">Email</span>
-                    <a
-                      href={`mailto:${settings.contact_email}`}
-                      className="font-medium text-stone-900 hover:text-[#8B2626]"
-                    >
-                      {settings.contact_email}
-                    </a>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#8B2626]" />
-                  <div>
-                    <span className="block text-xs font-semibold uppercase text-stone-500">Phone</span>
-                    <a
-                      href={`tel:${settings.contact_phone.replace(/\s+/g, '')}`}
-                      className="font-medium text-stone-900 hover:text-[#8B2626]"
-                    >
-                      {settings.contact_phone}
-                    </a>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8B2626]" />
-                  <div>
-                    <span className="block text-xs font-semibold uppercase text-stone-500">Address</span>
-                    <p className="leading-relaxed text-stone-800">{settings.contact_address}</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#8B2626]" />
-                  <div>
-                    <span className="block text-xs font-semibold uppercase text-stone-500">Response Time</span>
-                    <p className="text-stone-800">Within 24 business hours (Mon – Sat, GMT+8)</p>
-                  </div>
-                </div>
-              </div>
+      {/* 1:1 matching original CONTACT page: left circular logo + phone/email/add, right Quick Message form */}
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
+          {/* Left: Big circular red logo + direct contact info (matching original) */}
+          <div className="lg:col-span-6 flex flex-col gap-6 sm:flex-row sm:items-start">
+            <img
+              src={`${R2_BASE}/orig-logo-red-trim.webp`}
+              alt={`${BRAND_NAME} Logo`}
+              className="h-28 w-28 shrink-0 object-contain"
+            />
+            <div className="space-y-3 text-sm text-stone-700">
+              <p className="font-display text-2xl font-bold text-stone-900">
+                <a
+                  href={`tel:${settings.contact_phone.replace(/\s+/g, '')}`}
+                  className="hover:text-[#8B2626]"
+                >
+                  {settings.contact_phone}
+                </a>
+              </p>
+              <p>
+                <span className="font-bold text-stone-900 mr-2">Email:</span>
+                <a
+                  href={`mailto:${settings.contact_email}`}
+                  className="font-semibold text-stone-800 hover:text-[#8B2626]"
+                >
+                  {settings.contact_email}
+                </a>
+              </p>
+              <p className="leading-relaxed">
+                <span className="font-bold text-stone-900 mr-2">Add:</span>
+                <span className="font-medium text-stone-800">{settings.contact_address}</span>
+              </p>
 
               {socialEntries.length > 0 && (
-                <div className="border-t border-stone-200 pt-4">
-                  <span className="block text-xs font-semibold uppercase text-stone-500">
-                    Official Social Channels
-                  </span>
-                  <div className="mt-2.5 flex flex-wrap gap-2">
+                <div className="pt-3">
+                  <div className="flex flex-wrap gap-2">
                     {socialEntries.map(([platform, url]) => {
                       const meta = getSocialMeta(platform)
                       return (
@@ -111,9 +70,9 @@ export default async function ContactPage() {
                           href={url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-800 hover:border-[#8B2626] hover:text-[#8B2626]"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-medium text-stone-800 hover:border-[#8B2626] hover:bg-[#8B2626] hover:text-white transition-colors"
                         >
-                          <SocialBrandIcon platform={platform} className="h-3.5 w-3.5 text-[#8B2626]" />
+                          <SocialBrandIcon platform={platform} className="h-3.5 w-3.5" />
                           {meta.label}
                         </a>
                       )
@@ -124,14 +83,10 @@ export default async function ContactPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-xl border border-stone-200 bg-white p-6 sm:p-8 shadow-xs">
-            <h2 className="font-display text-xl font-bold text-stone-900">Quick Message</h2>
-            <p className="mt-1.5 text-sm text-stone-600">
-              Please include your target models, estimated order volume, and destination port for the fastest quotation.
-            </p>
-            <div className="mt-6">
-              <InquiryForm captchaScope="contact-page" />
-            </div>
+          {/* Right: Quick Message B2B Inquiry Form */}
+          <div className="lg:col-span-6">
+            <h2 className="font-display text-lg font-bold text-stone-900 mb-4">Quick Message</h2>
+            <InquiryForm captchaScope="contact-page" compact />
           </div>
         </div>
       </section>

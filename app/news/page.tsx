@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getArticles } from '@/lib/site-data'
 import { COMPANY_NAME, SITE_URL } from '@/lib/supabase'
+import { InnerPageBanner } from '@/components/InnerPageBanner'
 
 export const revalidate = 60
 
@@ -19,31 +20,7 @@ export default async function NewsPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <section className="relative overflow-hidden bg-stone-900 text-white">
-        <div className="absolute inset-0">
-          <img
-            src={`${R2_BASE}/orig-bg-174326598.webp`}
-            alt="Industry News & Guides"
-            className="h-full w-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-black/50" />
-        </div>
-        <div className="relative mx-auto max-w-7xl px-4 py-18 sm:px-6 lg:px-8 lg:py-22">
-          <nav aria-label="Breadcrumb" className="text-xs font-medium tracking-wider text-stone-300 uppercase">
-            <Link href="/" className="hover:text-white">
-              HOME
-            </Link>
-            <span className="mx-2">&gt;</span>
-            <span className="text-white">NEWS</span>
-          </nav>
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            News and Information
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm text-stone-200">
-            Updates from our Changzhou factory along with B2B guides on steel-wood furniture engineering, flat-pack export packaging, and ergonomic workspace design.
-          </p>
-        </div>
-      </section>
+      <InnerPageBanner title="NEWS" breadcrumbLabel="NEWS" />
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         {articles.length === 0 ? (

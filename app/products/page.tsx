@@ -4,6 +4,7 @@ import { Search } from 'lucide-react'
 import { getCategories, getProducts } from '@/lib/site-data'
 import { BRAND_NAME, SITE_URL } from '@/lib/supabase'
 import { JsonLd } from '@/components/JsonLd'
+import { InnerPageBanner } from '@/components/InnerPageBanner'
 
 export const revalidate = 60
 
@@ -51,38 +52,11 @@ export default async function ProductsPage({
     <div className="bg-white min-h-screen">
       <JsonLd data={breadcrumbLd} />
 
-      {/* Top Banner matching original inner page */}
-      <section className="relative overflow-hidden bg-stone-900 text-white">
-        <div className="absolute inset-0">
-          <img
-            src={`${R2_BASE}/orig-bg-174314330.webp`}
-            alt="Walle Smart Furniture Product Catalog"
-            className="h-full w-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-black/50" />
-        </div>
-        <div className="relative mx-auto max-w-7xl px-4 py-18 sm:px-6 lg:px-8 lg:py-22">
-          <nav aria-label="Breadcrumb" className="text-xs font-medium tracking-wider text-stone-300 uppercase">
-            <Link href="/" className="hover:text-white">
-              HOME
-            </Link>
-            <span className="mx-2">&gt;</span>
-            <span className="text-white">PRODUCT</span>
-            {activeCategory && (
-              <>
-                <span className="mx-2">&gt;</span>
-                <span className="text-red-300">{activeCategory.name_en}</span>
-              </>
-            )}
-          </nav>
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            {activeCategory ? activeCategory.name_en : 'PRODUCT'}
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone-200">
-            We specialize in the design, manufacture, and sale of steel-and-wood office furniture. Every category listed below contains active, factory-direct models from {BRAND_NAME}.
-          </p>
-        </div>
-      </section>
+      <InnerPageBanner
+        title={activeCategory ? activeCategory.name_en : 'PRODUCT'}
+        breadcrumbLabel="PRODUCT"
+        subBreadcrumb={activeCategory?.name_en}
+      />
 
       {/* Main Content: 1:1 matching original white background + left black-header PRODUCT CENTER sidebar + right 3-col centered cards */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
