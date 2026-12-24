@@ -274,7 +274,147 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. | Product Display (1:1 matching original full-scale alternating showcase + 6 active non-empty categories) */}
+      {/* 6. News and Information (1:1 original order: right after Why Choose Us) */}
+      {latestArticles.length > 0 && (
+        <section className="py-16 sm:py-20 bg-white">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal>
+              <div className="flex items-end justify-between border-b border-stone-200 pb-4">
+                <div>
+                  <p className="text-xs font-semibold tracking-widest text-[#8B2626] uppercase">
+                    NEWS
+                  </p>
+                  <h2 className="mt-1 font-display text-2xl font-bold text-stone-900 sm:text-3xl">
+                    News and Information
+                  </h2>
+                </div>
+                <Link
+                  href="/news"
+                  className="text-xs font-semibold tracking-wider text-[#8B2626] uppercase hover:underline"
+                >
+                  VIEW MORE &gt;
+                </Link>
+              </div>
+
+              <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+                {latestArticles.slice(0, 3).map((article) => (
+                  <article
+                    key={article.id}
+                    className="flex h-full flex-col overflow-hidden rounded-lg border border-stone-200 bg-white transition-shadow hover:shadow-sm"
+                  >
+                    <Link
+                      href={`/news/${article.slug}`}
+                      className="block aspect-[16/10] w-full overflow-hidden bg-stone-100"
+                    >
+                      {article.featured_image ? (
+                        <img
+                          src={article.featured_image}
+                          alt={article.title}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : null}
+                    </Link>
+                    <div className="flex flex-1 flex-col p-5">
+                      <time className="text-xs text-stone-400">
+                        {(article.published_at || article.created_at || '').slice(0, 10)}
+                      </time>
+                      <h3 className="mt-2 line-clamp-2 font-display text-base font-bold text-stone-900">
+                        <Link href={`/news/${article.slug}`} className="hover:text-[#8B2626]">
+                          {article.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-stone-600">
+                        {article.summary}
+                      </p>
+                      <Link
+                        href={`/news/${article.slug}`}
+                        className="mt-auto pt-4 inline-flex items-center text-xs font-semibold text-[#8B2626] hover:underline"
+                      >
+                        more &gt;
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {/* 7. FAQ ? Section (1:1 original order) */}
+      <section className="py-16 sm:py-20 bg-[#F6F6F6]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="flex items-end justify-between border-b border-stone-200 pb-4">
+              <div>
+                <p className="text-xs font-semibold tracking-widest text-[#8B2626] uppercase">
+                  FAQ ?
+                </p>
+                <h2 className="mt-1 font-display text-2xl font-bold text-stone-900 sm:text-3xl">
+                  Frequently Asked Questions
+                </h2>
+              </div>
+              <Link
+                href="/faq"
+                className="inline-flex items-center gap-1 text-xs font-semibold tracking-wider text-[#8B2626] uppercase hover:underline"
+              >
+                VIEW MORE <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <div className="mt-8 divide-y divide-stone-200 border-b border-stone-200 bg-white rounded-lg px-6">
+              {homeFaqs.map((faq, idx) => (
+                <details key={faq.question} open={idx === 0} className="group py-4">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-sm font-bold text-stone-900 sm:text-base">
+                    <span>{faq.question}</span>
+                    <span className="text-lg font-normal text-[#8B2626] group-open:rotate-45 transition-transform">
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-2.5 pr-8 text-xs leading-relaxed text-stone-600 sm:text-sm">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 8. PLEASE FEEL FREE TO CONTACT US Banner (1:1 original order & background 174314084) */}
+      <section className="relative overflow-hidden bg-stone-950 py-16 sm:py-20 text-white">
+        <div className="absolute inset-0">
+          <img
+            src={`${R2_BASE}/orig-bg-174314084.webp`}
+            alt="Focusing on the R&D and Manufacturing of Steel-and-Wood Office Furniture"
+            className="h-full w-full object-cover object-left"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/65 to-black/90" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="ml-auto max-w-2xl space-y-4">
+            <p className="text-xs font-bold tracking-widest text-red-400 uppercase">
+              PLEASE FEEL FREE TO CONTACT US
+            </p>
+            <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+              Focusing on the Research, Development, and Manufacturing of Steel-and-Wood Office Furniture
+            </h2>
+            <p className="text-sm leading-relaxed text-stone-200">
+              To provide our customers with higher-quality products and more attentive service, and to do our utmost to create a safer, warmer, and more beautiful home for people around the world.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/contact"
+                className="inline-flex items-center rounded bg-[#8B2626] px-6 py-2.5 text-xs font-bold tracking-wider text-white uppercase shadow-md transition-colors hover:bg-[#6D1B1B]"
+              >
+                VIEW MORE &gt;
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. | Product Display (1:1 original order & full-size borderless alternating rows) */}
       <section className="py-16 sm:py-22 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -286,11 +426,10 @@ export default async function HomePage() {
                 href="/products"
                 className="inline-flex items-center gap-1 text-xs font-semibold tracking-wider text-[#8B2626] uppercase hover:underline"
               >
-                View All {products.length} Products <ArrowRight className="h-3.5 w-3.5" />
+                View All {products.length} Products ({categories.length} Categories) <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
 
-            {/* Original 5 flagship full-size borderless alternating rows */}
             <div className="mt-14 space-y-20">
               {flagshipProducts.map((product, idx) => {
                 const reversed = idx % 2 === 1
@@ -353,188 +492,37 @@ export default async function HomePage() {
                 )
               })}
             </div>
-
-            {/* Active 6 Non-Empty Categories Bar (eliminating the legacy 6 empty categories) */}
-            <div className="mt-14">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="font-display text-lg font-bold text-stone-900">
-                  Full Catalog by Category ({categories.length} Active Lines)
-                </h3>
-                <Link
-                  href="/products"
-                  className="text-xs font-semibold text-[#8B2626] hover:underline"
-                >
-                  Browse All &rarr;
-                </Link>
-              </div>
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-                {categories.map((cat) => (
-                  <Link
-                    key={cat.id}
-                    href={`/products?category=${encodeURIComponent(cat.slug)}`}
-                    className="group flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-white transition-all hover:border-[#8B2626]/50 hover:shadow-sm"
-                  >
-                    <div className="aspect-square w-full overflow-hidden bg-stone-50 p-2">
-                      {cat.image_url ? (
-                        <img
-                          src={cat.image_url}
-                          alt={cat.name_en}
-                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                        />
-                      ) : null}
-                    </div>
-                    <div className="border-t border-stone-100 p-2.5 text-center">
-                      <span className="line-clamp-2 text-xs font-semibold text-stone-800 group-hover:text-[#8B2626]">
-                        {cat.name_en}
-                      </span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* 7. News and Information (1:1 matching original) */}
-      {latestArticles.length > 0 && (
-        <section className="py-16 sm:py-20 bg-[#F6F6F6]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Reveal>
-              <div className="flex items-end justify-between border-b border-stone-200 pb-4">
-                <div>
-                  <p className="text-xs font-semibold tracking-widest text-[#8B2626] uppercase">
-                    NEWS
-                  </p>
-                  <h2 className="mt-1 font-display text-2xl font-bold text-stone-900">
-                    News and Information
-                  </h2>
-                </div>
-                <Link
-                  href="/news"
-                  className="text-xs font-semibold tracking-wider text-[#8B2626] uppercase hover:underline"
-                >
-                  VIEW MORE &gt;
-                </Link>
-              </div>
-
-              <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-                {latestArticles.slice(0, 3).map((article) => (
-                  <article
-                    key={article.id}
-                    className="flex h-full flex-col overflow-hidden rounded-lg border border-stone-200 bg-white transition-shadow hover:shadow-sm"
-                  >
-                    <Link
-                      href={`/news/${article.slug}`}
-                      className="block aspect-[16/10] w-full overflow-hidden bg-stone-100"
-                    >
-                      {article.featured_image ? (
-                        <img
-                          src={article.featured_image}
-                          alt={article.title}
-                          className="h-full w-full object-cover"
-                        />
-                      ) : null}
-                    </Link>
-                    <div className="flex flex-1 flex-col p-5">
-                      <time className="text-xs text-stone-400">
-                        {(article.published_at || article.created_at || '').slice(0, 10)}
-                      </time>
-                      <h3 className="mt-2 line-clamp-2 font-display text-sm font-bold text-stone-900">
-                        <Link href={`/news/${article.slug}`} className="hover:text-[#8B2626]">
-                          {article.title}
-                        </Link>
-                      </h3>
-                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-stone-600">
-                        {article.summary}
-                      </p>
-                      <Link
-                        href={`/news/${article.slug}`}
-                        className="mt-auto pt-4 inline-flex items-center text-xs font-semibold text-[#8B2626] hover:underline"
-                      >
-                        more &gt;
-                      </Link>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      )}
-
-      {/* 8. FAQ ? Section (1:1 matching original) */}
-      <section className="py-16 sm:py-20 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="flex items-end justify-between border-b border-stone-200 pb-4">
-              <div>
-                <p className="text-xs font-semibold tracking-widest text-[#8B2626] uppercase">
-                  FAQ ?
-                </p>
-                <h2 className="mt-1 font-display text-2xl font-bold text-stone-900">
-                  Frequently Asked Questions
-                </h2>
-              </div>
-              <Link
-                href="/faq"
-                className="inline-flex items-center gap-1 text-xs font-semibold tracking-wider text-[#8B2626] uppercase hover:underline"
-              >
-                VIEW MORE <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-
-            <div className="mt-8 divide-y divide-stone-200 border-b border-stone-200">
-              {homeFaqs.map((faq, idx) => (
-                <details key={faq.question} open={idx === 0} className="group py-4">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-sm font-bold text-stone-900 sm:text-base">
-                    <span>{faq.question}</span>
-                    <span className="text-lg font-normal text-[#8B2626] group-open:rotate-45 transition-transform">
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-2.5 pr-8 text-xs leading-relaxed text-stone-600 sm:text-sm">
-                    {faq.answer}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 9. PLEASE FEEL FREE TO CONTACT US Banner + Direct B2B Inquiry */}
-      <section className="relative overflow-hidden bg-stone-950 py-16 sm:py-20 text-white">
+      {/* 10. | SERVICE Banner (1:1 matching original right below Elderly Care Bed with 174326597 background) */}
+      <section className="relative overflow-hidden bg-stone-900 py-16 sm:py-20 text-white">
         <div className="absolute inset-0">
           <img
-            src={`${R2_BASE}/orig-bg-174314084.webp`}
-            alt="Contact Changzhou Walle Smart Furniture Co., Ltd."
-            className="h-full w-full object-cover object-left opacity-55"
+            src={`${R2_BASE}/orig-bg-174326597.webp`}
+            alt="Walle Smart Furniture Service and B2B Inquiry"
+            className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/70 to-black/85" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/25" />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-5 space-y-4">
-              <p className="text-xs font-bold tracking-widest text-red-400 uppercase">
-                PLEASE FEEL FREE TO CONTACT US
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-6 space-y-4">
+              <p className="text-xs font-bold tracking-widest text-white uppercase">
+                <span className="mr-2">|</span>SERVICE
               </p>
-              <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
-                Focusing on the R&amp;D and Manufacturing of Steel-and-Wood Office Furniture
+              <h2 className="font-display text-2xl font-bold leading-snug text-white sm:text-3xl">
+                We&rsquo;re pleased to get your Inquiry and we will reply you as soon as possible.
               </h2>
-              <p className="text-sm leading-relaxed text-stone-200">
-                We&rsquo;re pleased to receive your inquiry and will reply with wholesale pricing, MOQ, and container loading estimates within 24 business hours.
+              <p className="text-xs leading-relaxed text-stone-200 sm:text-sm">
+                We stick to the principle of &ldquo;quality first, service first, continuous improvement and innovation to meet the customers&rdquo; for management and &ldquo;zero defect, zero complaints&rdquo; as the quality objective.
               </p>
-              <div className="pt-2">
-                <Link
-                  href="/factory"
-                  className="inline-flex items-center gap-1.5 rounded bg-[#8B2626] px-5 py-2.5 text-xs font-semibold tracking-wider text-white uppercase hover:bg-[#6D1B1B]"
-                >
-                  Factory &amp; Certifications &gt;
-                </Link>
-              </div>
+              <p className="text-xs leading-relaxed text-stone-300">
+                WALLE has always been committed to creating first-class, user-friendly, and intelligent products for its customers.
+              </p>
             </div>
-            <div className="lg:col-span-7 rounded-xl border border-stone-200 bg-white p-6 sm:p-8 text-stone-900 shadow-xl">
+            <div className="lg:col-span-6 rounded-xl border border-stone-200 bg-white p-6 text-stone-900 shadow-xl">
               <InquiryForm captchaScope="home-inquiry" compact />
             </div>
           </div>
