@@ -148,25 +148,25 @@ export default async function HomePage() {
             alt="One-Stop OEM/ODM Furniture Service Process"
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-black/45" />
+          <div className="absolute inset-0 bg-black/15" />
         </div>
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 text-center">
           <Reveal>
-            <p className="text-xs font-semibold tracking-widest text-white/90">
+            <p className="text-xs font-semibold tracking-widest text-white drop-shadow">
               Service Process
             </p>
-            <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-white drop-shadow sm:text-3xl">
               Provide One-Stop Service
             </h2>
 
             <div className="mt-10 grid grid-cols-2 gap-y-8 gap-x-4 sm:grid-cols-4 lg:grid-cols-7">
               {SERVICE_STEPS.map((step, idx) => (
                 <div key={step.label} className="relative flex flex-col items-center">
-                  <div className="flex h-22 w-22 items-center justify-center rounded-full bg-white p-3.5 shadow-lg">
+                  <div className="flex h-22 w-22 items-center justify-center overflow-hidden rounded-full bg-white shadow-lg">
                     <img
                       src={step.icon}
                       alt={step.label}
-                      className="h-12 w-12 object-contain"
+                      className="h-20 w-20 object-contain"
                     />
                   </div>
                   {idx < SERVICE_STEPS.length - 1 && (

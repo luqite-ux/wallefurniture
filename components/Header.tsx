@@ -59,19 +59,21 @@ export function Header({
           className="flex items-center rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B2626]"
           aria-label={`${BRAND_NAME} Home`}
         >
-          <img
-            src={
-              transparentMode
-                ? `${R2_BASE}/orig-174314124.webp`
-                : settings.logo_url || `${R2_BASE}/orig-174314122.webp`
-            }
-            alt={`${BRAND_NAME} Logo`}
-            className={
-              transparentMode
-                ? 'h-12 w-auto max-w-[150px] object-contain shrink-0'
-                : 'h-14 w-14 rounded-full object-cover shrink-0'
-            }
-          />
+          {transparentMode ? (
+            <img
+              src={`${R2_BASE}/orig-174314124.webp`}
+              alt={`${BRAND_NAME} Logo`}
+              className="h-12 w-auto max-w-[150px] object-contain shrink-0"
+            />
+          ) : (
+            <span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full shrink-0">
+              <img
+                src={settings.logo_url || `${R2_BASE}/orig-174314122.webp`}
+                alt={`${BRAND_NAME} Logo`}
+                className="h-full w-full scale-[1.32] object-cover"
+              />
+            </span>
+          )}
         </Link>
 
         {/* Clean uppercase navigation matching original site */}
