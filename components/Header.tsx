@@ -61,18 +61,16 @@ export function Header({
         >
           {transparentMode ? (
             <img
-              src={`${R2_BASE}/orig-174314124.webp`}
+              src={`${R2_BASE}/orig-logo-white-trim.webp`}
               alt={`${BRAND_NAME} Logo`}
-              className="h-12 w-auto max-w-[150px] object-contain shrink-0"
+              className="h-11 w-auto object-contain shrink-0"
             />
           ) : (
-            <span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full shrink-0">
-              <img
-                src={settings.logo_url || `${R2_BASE}/orig-174314122.webp`}
-                alt={`${BRAND_NAME} Logo`}
-                className="h-full w-full scale-[1.32] object-cover"
-              />
-            </span>
+            <img
+              src={`${R2_BASE}/orig-logo-red-trim.webp`}
+              alt={`${BRAND_NAME} Logo`}
+              className="h-14 w-14 object-contain shrink-0"
+            />
           )}
         </Link>
 
