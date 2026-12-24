@@ -1,11 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { Mail, Phone, MapPin } from 'lucide-react'
 import type { CategoryRecord, TenantSettings } from '@/lib/site-data'
 import { BRAND_NAME, COMPANY_NAME } from '@/lib/supabase'
 import { trackContactClick } from '@/lib/analytics'
 import { SocialBrandIcon, getSocialMeta } from './SocialIcons'
+
+const R2_BASE =
+  'https://pub-c7a22068052144a5805830c30d280128.r2.dev/tenants/951e96f6-bd77-4a57-8f4f-7cdd32040b0d'
 
 export function Footer({
   settings,
@@ -20,68 +22,112 @@ export function Footer({
   )
 
   return (
-    <footer className="border-t border-stone-800 bg-stone-950 text-stone-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {/* Brand summary */}
-          <div className="space-y-4">
-            <Link href="/" className="inline-flex items-center gap-3">
-              {settings.logo_url ? (
+    <footer className="border-t border-stone-200 bg-white text-stone-700">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
+          {/* ABOUT US (4 cols, matching original white footer) */}
+          <div className="lg:col-span-4 space-y-4">
+            <h2 className="text-xs font-bold tracking-wider text-stone-900 uppercase">
+              ABOUT US
+            </h2>
+            <div className="h-px w-8 bg-stone-300" />
+            <p className="text-xs leading-relaxed text-stone-600">
+              {COMPANY_NAME} was established in 2018 and is located in Changzhou, Jiangsu Province. As a professional manufacturer of steel-and-wood office furniture, our core product line includes steel-and-wood computer desks, dining tables, coffee tables, storage cabinets, display racks, and pneumatic/electric smart height-adjustable desks.
+            </p>
+            <div className="flex items-center gap-4 pt-2">
+              <Link href="/" aria-label={`${BRAND_NAME} Home`}>
                 <img
-                  src={settings.logo_url}
+                  src={`${R2_BASE}/orig-logo-red-trim.webp`}
                   alt={`${BRAND_NAME} Logo`}
-                  className="h-11 w-11 rounded-full bg-white p-0.5 object-contain"
+                  className="h-14 w-14 object-contain"
                 />
-              ) : (
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#8B2626] text-sm font-bold text-white">
-                  W
+              </Link>
+              {socialEntries.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {socialEntries.map(([platform, url]) => {
+                    const meta = getSocialMeta(platform)
+                    return (
+                      <a
+                        key={platform}
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackContactClick('social', platform)}
+                        aria-label={meta.label}
+                        title={meta.label}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-stone-50 text-stone-700 transition-colors hover:border-[#8B2626] hover:bg-[#8B2626] hover:text-white"
+                      >
+                        <SocialBrandIcon platform={platform} className="h-3.5 w-3.5" />
+                      </a>
+                    )
+                  })}
                 </div>
               )}
-              <div>
-                <span className="block font-display text-base font-bold text-white">
-                  WALLE SMART FURNITURE
-                </span>
-                <span className="block text-xs text-stone-400">
-                  OEM / ODM Steel-Wood Factory
-                </span>
-              </div>
-            </Link>
-            <p className="text-sm leading-relaxed text-stone-400">
-              {COMPANY_NAME} manufactures export-grade steel-wood office desks, smart height-adjustable desks, hall trees, shelves, and modern home furniture for global B2B buyers.
-            </p>
-            {socialEntries.length > 0 && (
-              <div className="flex flex-wrap gap-2 pt-1">
-                {socialEntries.map(([platform, url]) => {
-                  const meta = getSocialMeta(platform)
-                  return (
-                    <a
-                      key={platform}
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => trackContactClick('social', platform)}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-stone-800 bg-stone-900 px-3 py-1.5 text-xs font-medium text-stone-300 transition-colors hover:border-[#8B2626] hover:text-white"
-                    >
-                      <SocialBrandIcon platform={platform} className="h-3.5 w-3.5 text-red-400" />
-                      {meta.label}
-                    </a>
-                  )
-                })}
-              </div>
-            )}
+            </div>
           </div>
 
-          {/* Product categories (only non-empty categories) */}
-          <div>
-            <h2 className="text-sm font-semibold tracking-wider text-white uppercase">
-              Product Lines
+          {/* QUICK LINKS (2 cols) */}
+          <div className="lg:col-span-2 space-y-4">
+            <h2 className="text-xs font-bold tracking-wider text-stone-900 uppercase">
+              QUICK LINKS
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <div className="h-px w-8 bg-stone-300" />
+            <ul className="space-y-2.5 text-xs font-medium text-stone-700">
+              <li>
+                <Link href="/" className="hover:text-[#8B2626]">
+                  HOME
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-[#8B2626]">
+                  ABOUT US
+                </Link>
+              </li>
+              <li>
+                <Link href="/products" className="hover:text-[#8B2626]">
+                  PRODUCT
+                </Link>
+              </li>
+              <li>
+                <Link href="/factory" className="hover:text-[#8B2626]">
+                  FACTORY &amp; QC
+                </Link>
+              </li>
+              <li>
+                <Link href="/news" className="hover:text-[#8B2626]">
+                  NEWS
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="hover:text-[#8B2626]">
+                  FAQ
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-[#8B2626]">
+                  CONTACT
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* CORE PRODUCT (3 cols) */}
+          <div className="lg:col-span-3 space-y-4">
+            <h2 className="text-xs font-bold tracking-wider text-stone-900 uppercase">
+              CORE PRODUCT
+            </h2>
+            <div className="h-px w-8 bg-stone-300" />
+            <ul className="space-y-2 text-xs text-stone-600">
+              <li>
+                <Link href="/products" className="font-semibold text-stone-800 hover:text-[#8B2626]">
+                  PRODUCT CENTER
+                </Link>
+              </li>
               {categories.map((cat) => (
                 <li key={cat.id}>
                   <Link
                     href={`/products?category=${encodeURIComponent(cat.slug)}`}
-                    className="text-stone-400 transition-colors hover:text-white"
+                    className="hover:text-[#8B2626]"
                   >
                     {cat.name_en}
                   </Link>
@@ -90,79 +136,45 @@ export function Footer({
             </ul>
           </div>
 
-          {/* Quick links */}
-          <div>
-            <h2 className="text-sm font-semibold tracking-wider text-white uppercase">
-              Company
+          {/* CONTACT INFORMATION (3 cols) */}
+          <div className="lg:col-span-3 space-y-4">
+            <h2 className="text-xs font-bold tracking-wider text-stone-900 uppercase">
+              CONTACT INFORMATION
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link href="/factory" className="text-stone-400 transition-colors hover:text-white">
-                  Factory &amp; Certifications
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="text-stone-400 transition-colors hover:text-white">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/faq" className="text-stone-400 transition-colors hover:text-white">
-                  Buyer FAQ
-                </Link>
-              </li>
-              <li>
-                <Link href="/news" className="text-stone-400 transition-colors hover:text-white">
-                  Industry News
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="text-stone-400 transition-colors hover:text-white">
-                  Request a Quote
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact details */}
-          <div>
-            <h2 className="text-sm font-semibold tracking-wider text-white uppercase">
-              Factory Contact
-            </h2>
-            <ul className="mt-4 space-y-3 text-sm text-stone-400">
-              <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
-                <a
-                  href={`mailto:${settings.contact_email}`}
-                  onClick={() => trackContactClick('email', settings.contact_email)}
-                  className="transition-colors hover:text-white break-all"
-                >
-                  {settings.contact_email}
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+            <div className="h-px w-8 bg-stone-300" />
+            <div className="space-y-3 text-xs text-stone-600">
+              <p className="font-display text-base font-bold text-stone-900">
                 <a
                   href={`tel:${settings.contact_phone.replace(/\s+/g, '')}`}
                   onClick={() => trackContactClick('phone', settings.contact_phone)}
-                  className="transition-colors hover:text-white"
+                  className="hover:text-[#8B2626]"
                 >
                   {settings.contact_phone}
                 </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
-                <span className="leading-relaxed">{settings.contact_address}</span>
-              </li>
-            </ul>
+              </p>
+              <div>
+                <span className="block font-semibold text-stone-800">Email:</span>
+                <a
+                  href={`mailto:${settings.contact_email}`}
+                  onClick={() => trackContactClick('email', settings.contact_email)}
+                  className="hover:text-[#8B2626] break-all"
+                >
+                  {settings.contact_email}
+                </a>
+              </div>
+              <div>
+                <span className="block font-semibold text-stone-800">Address:</span>
+                <p className="leading-relaxed">{settings.contact_address}</p>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-stone-800/80 pt-6 text-xs text-stone-500 sm:flex-row">
-          <p>
-            &copy; {year} {COMPANY_NAME} All rights reserved.
-          </p>
-          <p>ISO9001 &amp; BSCI Certified Steel-Wood Furniture Manufacturer</p>
+      {/* Black copyright bar matching original */}
+      <div className="bg-black py-4 text-center text-xs text-stone-300">
+        <div className="mx-auto max-w-7xl px-4">
+          copyright &copy; {year} {COMPANY_NAME} All rights reserved.
         </div>
       </div>
     </footer>
