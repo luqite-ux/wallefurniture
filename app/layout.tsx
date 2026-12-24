@@ -115,7 +115,9 @@ export default async function RootLayout({
         <FloatingSocialDock socialLinks={settings.social_links} />
         <TrackingScripts
           tenantId={TENANT_ID}
+          ga4Id={settings.google_analytics_id}
           gtmId={settings.google_tag_manager_id}
+          secondaryGtmId={settings.secondary_gtm_id}
           metaPixelId={settings.meta_pixel_id}
         />
       </body>

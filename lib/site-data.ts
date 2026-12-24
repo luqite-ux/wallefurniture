@@ -17,6 +17,7 @@ export interface TenantSettings {
   social_links: Record<string, string>
   google_analytics_id: string | null
   google_tag_manager_id: string | null
+  secondary_gtm_id: string | null
   meta_pixel_id: string | null
   site_title: string
   site_description: string
@@ -86,6 +87,7 @@ const DEFAULT_SETTINGS: TenantSettings = {
   social_links: {},
   google_analytics_id: null,
   google_tag_manager_id: null,
+  secondary_gtm_id: null,
   meta_pixel_id: null,
   site_title: `${BRAND_NAME} | OEM/ODM Steel-Wood & Smart Furniture Manufacturer`,
   site_description:
@@ -171,6 +173,7 @@ export const getTenantSettings = cache(async (): Promise<TenantSettings> => {
     social_links: social,
     google_analytics_id: data.google_analytics_id || null,
     google_tag_manager_id: data.google_tag_manager_id || null,
+    secondary_gtm_id: typeof extra.secondary_gtm_id === 'string' ? extra.secondary_gtm_id : null,
     meta_pixel_id: typeof extra.meta_pixel_id === 'string' ? extra.meta_pixel_id : null,
     site_title: readI18n(data.site_title_i18n, DEFAULT_SETTINGS.site_title),
     site_description: readI18n(data.site_description_i18n, DEFAULT_SETTINGS.site_description),
