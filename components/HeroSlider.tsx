@@ -58,7 +58,7 @@ export function HeroSlider() {
   const current = SLIDES[index]
 
   return (
-    <section className="relative h-[540px] w-full overflow-hidden bg-stone-900 sm:h-[620px] lg:h-[680px]">
+    <section className="relative h-[600px] w-full overflow-hidden bg-stone-900 sm:h-[620px] lg:h-[680px]">
       {SLIDES.map((slide, idx) => (
         <div
           key={slide.image}
@@ -76,8 +76,8 @@ export function HeroSlider() {
       ))}
 
       {/* Slide Content */}
-      <div className="relative z-20 mx-auto flex h-full max-w-7xl items-center px-6 sm:px-10 lg:px-14 pt-16">
-        <div className="max-w-2xl rounded-xl bg-gradient-to-r from-black/65 via-black/50 to-black/20 p-6 sm:p-8 backdrop-blur-[2px] text-white space-y-4">
+      <div className="relative z-20 mx-auto flex h-full max-w-7xl items-center px-5 sm:px-10 lg:px-14 pt-12 pb-12 sm:pt-16 sm:pb-0">
+        <div className="max-w-2xl rounded-xl bg-gradient-to-r from-black/65 via-black/50 to-black/20 p-5 sm:p-8 backdrop-blur-[2px] text-white space-y-3 sm:space-y-4">
           <p className="text-xs font-semibold tracking-[0.22em] text-stone-200 uppercase">
             {current.eyebrow}
           </p>
@@ -116,7 +116,7 @@ export function HeroSlider() {
         type="button"
         onClick={prevSlide}
         aria-label="Previous slide"
-        className="absolute left-3 top-1/2 z-30 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded bg-black/35 text-white transition-colors hover:bg-black/60 sm:left-5"
+        className="hidden sm:flex absolute left-3 top-1/2 z-30 -translate-y-1/2 h-10 w-10 items-center justify-center rounded bg-black/35 text-white transition-colors hover:bg-black/60 sm:left-5"
       >
         <ChevronLeft className="h-5 w-5" />
       </button>
@@ -124,13 +124,13 @@ export function HeroSlider() {
         type="button"
         onClick={nextSlide}
         aria-label="Next slide"
-        className="absolute right-3 top-1/2 z-30 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded bg-black/35 text-white transition-colors hover:bg-black/60 sm:right-5"
+        className="hidden sm:flex absolute right-3 top-1/2 z-30 -translate-y-1/2 h-10 w-10 items-center justify-center rounded bg-black/35 text-white transition-colors hover:bg-black/60 sm:right-5"
       >
         <ChevronRight className="h-5 w-5" />
       </button>
 
       {/* Dots */}
-      <div className="absolute bottom-5 left-1/2 z-30 flex -translate-x-1/2 gap-2">
+      <div className="absolute bottom-4 left-1/2 z-30 flex -translate-x-1/2 gap-2 sm:bottom-5">
         {SLIDES.map((_, idx) => (
           <button
             key={idx}
