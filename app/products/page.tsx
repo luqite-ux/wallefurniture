@@ -89,7 +89,7 @@ export default async function ProductsPage({
         {/* Left Sidebar + Right 3-Column Product Grid */}
         <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-start">
           {/* Left PRODUCT CENTER Sidebar (1:1 matching original black header + white list) */}
-          <aside className="w-full lg:w-64 shrink-0 overflow-hidden rounded-lg border border-stone-200 bg-white shadow-xs">
+          <aside className="w-full lg:w-72 shrink-0 overflow-hidden rounded-lg border border-stone-200 bg-white shadow-xs">
             <div className="bg-black px-5 py-4 text-sm font-bold tracking-wider text-white uppercase">
               PRODUCT CENTER
             </div>
@@ -119,7 +119,7 @@ export default async function ProductsPage({
                         : 'text-stone-700 hover:bg-stone-50 hover:text-[#8B2626]'
                     }`}
                   >
-                    <span className="truncate">{cat.name_en}</span>
+                    <span className="leading-snug">{cat.name_en}</span>
                     <span className="shrink-0 text-xs text-stone-400">{count}</span>
                   </Link>
                 )

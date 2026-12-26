@@ -106,7 +106,7 @@ export function Header({
                     <ChevronDown className="h-3.5 w-3.5 opacity-80" />
                   </Link>
                   {catOpen && (
-                    <div className="absolute left-0 top-full pt-2 w-64">
+                    <div className="absolute left-0 top-full pt-2 w-72">
                       <div className="rounded-lg border border-stone-200 bg-white p-2 text-stone-800 shadow-xl">
                         <Link
                           href="/products"
