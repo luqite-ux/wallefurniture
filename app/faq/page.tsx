@@ -49,8 +49,7 @@ export default function FaqPage() {
               {WALLE_FAQS.filter((f) => f.category === cat).map((item) => (
                 <details
                   key={item.question}
-                  open
-                  className="group rounded bg-[#F5F5F5] px-6 py-4 transition-colors"
+                  className="group rounded bg-[#F5F5F5] px-6 py-4 transition-colors open:bg-stone-100"
                 >
                   <summary className="cursor-pointer list-none font-display text-sm font-bold text-stone-900 sm:text-base flex items-center justify-between gap-4">
                     <span>{item.question}</span>

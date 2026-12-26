@@ -71,13 +71,13 @@ export function HeroSlider() {
             alt={slide.alt}
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
         </div>
       ))}
 
       {/* Slide Content */}
       <div className="relative z-20 mx-auto flex h-full max-w-7xl items-center px-6 sm:px-10 lg:px-14 pt-16">
-        <div className="max-w-2xl text-white space-y-4">
+        <div className="max-w-2xl rounded-xl bg-gradient-to-r from-black/65 via-black/50 to-black/20 p-6 sm:p-8 backdrop-blur-[2px] text-white space-y-4">
           <p className="text-xs font-semibold tracking-[0.22em] text-stone-200 uppercase">
             {current.eyebrow}
           </p>

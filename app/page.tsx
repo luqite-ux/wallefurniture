@@ -403,10 +403,12 @@ export default async function HomePage() {
                     key={article.id}
                     className="group flex min-h-[240px] flex-col justify-between rounded bg-white p-6 shadow-sm border border-stone-100 transition-all hover:shadow-md"
                   >
-                    <h3 className="line-clamp-4 font-display text-sm font-bold leading-snug text-stone-900 group-hover:text-[#8B2626]">
-                      <Link href={`/news/${article.slug}`}>{article.title}</Link>
-                    </h3>
-                    <div className="mt-6 flex items-center justify-between border-t border-stone-100 pt-4">
+                    <div className="flex flex-1 items-center">
+                      <h3 className="line-clamp-4 font-display text-sm font-bold leading-snug text-stone-900 group-hover:text-[#8B2626]">
+                        <Link href={`/news/${article.slug}`}>{article.title}</Link>
+                      </h3>
+                    </div>
+                    <div className="mt-4 flex items-center justify-between border-t border-stone-100 pt-4">
                       <Link
                         href={`/news/${article.slug}`}
                         className="text-xs font-semibold text-stone-500 group-hover:text-[#8B2626]"

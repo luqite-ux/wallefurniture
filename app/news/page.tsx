@@ -29,41 +29,26 @@ export default async function NewsPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {articles.slice(0, 9).map((article) => (
+            {articles.map((article) => (
               <article
                 key={article.id}
-                className="flex h-full flex-col overflow-hidden rounded-xl border border-stone-200 bg-white transition-shadow hover:shadow-md"
+                className="group flex min-h-[220px] h-full flex-col justify-between rounded border border-stone-200 bg-white p-6 transition-all hover:border-[#8B2626]/40 hover:shadow-md"
               >
-                <Link
-                  href={`/news/${article.slug}`}
-                  className="aspect-[16/10] w-full overflow-hidden bg-stone-100 block"
-                >
-                  {article.featured_image ? (
-                    <img
-                      src={article.featured_image}
-                      alt={article.title}
-                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                    />
-                  ) : null}
-                </Link>
-                <div className="flex flex-1 flex-col p-5">
-                  <time className="text-xs text-stone-400">
-                    {(article.published_at || article.created_at || '').slice(0, 10)}
-                  </time>
-                  <h2 className="mt-2 line-clamp-2 font-display text-base font-bold text-stone-900">
-                    <Link href={`/news/${article.slug}`} className="hover:text-[#8B2626]">
-                      {article.title}
-                    </Link>
+                <div className="flex flex-1 items-center">
+                  <h2 className="line-clamp-3 font-display text-base font-bold leading-snug text-stone-900 group-hover:text-[#8B2626] transition-colors">
+                    <Link href={`/news/${article.slug}`}>{article.title}</Link>
                   </h2>
-                  <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-stone-600">
-                    {article.summary}
-                  </p>
+                </div>
+                <div className="mt-6 flex items-center justify-between border-t border-stone-100 pt-4">
                   <Link
                     href={`/news/${article.slug}`}
-                    className="mt-auto pt-4 inline-flex items-center text-xs font-semibold text-[#8B2626] hover:underline"
+                    className="inline-flex items-center text-xs font-semibold text-stone-500 group-hover:text-[#8B2626] hover:underline"
                   >
                     more &gt;
                   </Link>
+                  <time className="text-xs text-stone-400">
+                    {(article.published_at || article.created_at || '').slice(0, 10)}
+                  </time>
                 </div>
               </article>
             ))}

@@ -16,14 +16,14 @@ export function InnerPageBanner({
 }) {
   return (
     <>
-      <section className="relative overflow-hidden bg-stone-900 text-white">
+      <section className="relative w-full overflow-hidden bg-stone-900 text-white">
         <div className="absolute inset-0">
           <img
-            src={`${R2_BASE}/orig-bg-174314330.webp`}
+            src={`${R2_BASE}/orig-bg-174314330-clean.webp`}
             alt={title}
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-black/10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-black/15" />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-26">
           <h1 className="font-display text-3xl font-bold tracking-tight text-white drop-shadow-xs sm:text-4xl">

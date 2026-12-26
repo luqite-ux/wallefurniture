@@ -149,12 +149,12 @@ export default async function ProductsPage({
                     href={`/products/${product.slug}`}
                     className="group flex h-full flex-col overflow-hidden rounded-xl border border-stone-100 bg-[#FAFAFA] transition-all hover:border-stone-300 hover:shadow-md"
                   >
-                    <div className="aspect-square w-full overflow-hidden rounded-t-xl bg-white">
+                    <div className="aspect-square w-full overflow-hidden rounded-t-xl bg-white p-3">
                       {product.image_url ? (
                         <img
                           src={product.image_url}
                           alt={product.name_en}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                         />
                       ) : null}
                     </div>

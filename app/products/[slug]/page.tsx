@@ -171,12 +171,12 @@ export default async function ProductDetailPage({
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Product image */}
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-stone-200 bg-stone-50">
+            <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white p-6">
               {product.image_url ? (
                 <img
                   src={product.image_url}
                   alt={product.name_en}
-                  className="aspect-square w-full object-cover"
+                  className="aspect-square w-full object-contain"
                 />
               ) : null}
             </div>
